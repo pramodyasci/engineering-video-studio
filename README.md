@@ -1,0 +1,50 @@
+# Engineering Video Studio
+A private, code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
+
+## Quick start
+Requirements: Python 3.10+, Blender 4.3.2 (compatible versions may work), FFmpeg with libx264, ffprobe. On Windows set executable paths explicitly if tools are not in PATH.
+
+From the repository root:
+```bash
+python -m unittest discover -s tests -v
+python -m engineering_studio validate projects/impeller.json
+python -m engineering_studio run projects/smoke_test.json --output outputs/smoke --threads 4
+python -m engineering_studio run projects/impeller.json --output outputs/impeller --threads 4
+```
+
+Run the short smoke test first. It produces eight frames at 384x216, not a finished video. The impeller project is a 72-frame, 24 FPS, 960x540 example; larger renders require time and hardware measurements. Each run generates scene.blend, raw frames, video.mp4, job.json, pipeline.log and qa_report.json. Repeat the same command to reuse existing validated PNG frames; change the output directory when changing job settings or source files.
+
+### Optional CPU denoising
+Install numpy and Pillow in your Python environment. Download the official OIDN release matching your OS and architecture from https://github.com/RenderKit/oidn/releases, extract it, and supply the executable:
+```bash
+python -m pip install numpy Pillow
+python -m engineering_studio run projects/impeller.json --output outputs/impeller --oidn /path/to/oidnDenoise
+```
+This applies OIDN's display-referred LDR filter on each PNG; use native Blender HDR denoising with auxiliary passes for high-quality final work when supported. Native denoise is enabled via the project configuration value `native`, and cannot be combined with the standalone filter. No denoiser binary is committed.
+
+## Architecture
+| Module | Function |
+|---|---|
+| blender_modules/geometry.py | Parametric cylinders, rings, bevels, mesh primitives |
+| blender_modules/materials.py | Procedural PBR metallic materials |
+| engineering_studio/kinematics.py | Slider-crank, four-bar, ideal gear ratio, screw, explosion easing |
+| engineering_studio/effects_math.py | Area-conserving mean-flow model, heat equation mode, ballistic trajectories |
+| blender_modules/cinematic.py | Camera orbit, three light rigs, HDRI world, AgX Cycles profiles |
+| scripts/build_scene.py | Original impeller model, rigid rotor animation, staged cover lift, optional decorative tracer overlay |
+| scripts/render_frames.py | Render individual native PNG frames, atomically write each |
+| engineering_studio/cli.py | Validate config, build, resume render, optional denoise, encode and verify |
+| engineering_studio/qa.py | PNG CRC/dimensions, MP4 dimensions/FPS/frame count and full decode |
+| tests/test_core.py | Unit tests for math, config and file integrity |
+
+## Phase status
+1. Parametric modelling: working original mesh primitives. CAD/STEP import integration planned.
+2. Materials: procedural PBR materials plus CC0 HDRI. Expanded material library planned.
+3. Mechanical animation: deterministic transforms implemented; generic kinematics math tested. Collision detection and certified tooth contact not implemented.
+4. Visual effects: analytical math and decorative tracer overlay implemented. Full CFD, liquid, smoke and fire bakes are not implemented/verified.
+5. Rendering: Cycles, lighting, camera, packed HDRI, optional CPU denoiser. Long 1080p/4K production benchmark remains.
+6. Integration: initial end-to-end CLI and machine checks verified. Full visual QA, production templates and automated CI remain planned.
+
+## Scope
+The impeller is an illustrative concept, not a manufacturer-verified design. The cyan tracers are qualitative artistic markers, not a simulated velocity field. Visual inspection remains required. File checks do not prove physical accuracy, lack of collisions or absence of flicker. No script, narration, music or publishing automation is included.
+
+Large upstream archives from the earlier resource packs are not duplicated in this repository. See [upstream resources](docs/UPSTREAM_RESOURCES.md) and [roadmap](docs/ROADMAP.md). Original code is MIT-licensed; HDRI is CC0 and upstream third-party terms retain their own licenses.

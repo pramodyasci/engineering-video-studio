@@ -1,0 +1,11 @@
+test_config (test_core.TestCore.test_config) ... ok
+test_effects (test_core.TestCore.test_effects) ... ok
+test_four_bar (test_core.TestCore.test_four_bar) ... ok
+test_gear_screw (test_core.TestCore.test_gear_screw) ... ok
+test_png (test_core.TestCore.test_png) ... ok
+test_slider_crank (test_core.TestCore.test_slider_crank) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.017s
+
+OK

@@ -1,0 +1,15 @@
+[project]
+name = "engineering-video-studio"
+version = "0.1.0"
+description = "Code-driven engineering visualization pipeline"
+requires-python = ">=3.10"
+dependencies = []
+[project.optional-dependencies]
+denoise = ["numpy", "Pillow"]
+[project.scripts]
+engineering-studio = "engineering_studio.cli:main"
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[tool.setuptools.packages.find]
+include = ["engineering_studio*"]

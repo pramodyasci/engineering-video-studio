@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "impeller",
+  "scene": "impeller",
+  "frames": 72,
+  "fps": 24,
+  "width": 960,
+  "height": 540,
+  "samples": 64,
+  "adaptive_threshold": 0.025,
+  "lighting": "studio",
+  "rotation_turns": 1,
+  "explode": true,
+  "show_tracers": false,
+  "camera_orbit": [-69,-45],
+  "denoise": "external_optional"
+}

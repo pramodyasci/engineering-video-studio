@@ -1,0 +1,27 @@
+{
+  "status": "pass",
+  "video": {
+    "codec_name": "h264",
+    "width": 384,
+    "height": 216,
+    "r_frame_rate": "24/1",
+    "duration": "0.333333",
+    "nb_read_frames": "8"
+  },
+  "native_frames": 8,
+  "selected_frames": "raw_frames",
+  "elapsed_seconds_this_run": 20.94,
+  "sha256": "2270b265a300ebcf9c0b141c17321ac370baa136585741b33fb34c369431f3d2",
+  "scene_checks": {
+    "frames": 8,
+    "framing_checks": 144,
+    "minimum_projection_margin": 0.07056975364685059,
+    "rotor_angle_max_error_rad": 4.768258676790538e-08,
+    "object_count": 66,
+    "note": "Conceptual geometry; no mesh collision or CFD certification."
+  },
+  "limitations": [
+    "Not certified CAD, CFD or collision simulation.",
+    "File verification is not visual quality certification."
+  ]
+}

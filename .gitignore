@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+outputs/
+*.blend1
+*.blend2
+*.pyc
+.cache/
+.DS_Store
+tools/

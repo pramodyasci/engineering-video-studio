@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "name": "smoke_test",
+  "scene": "impeller",
+  "frames": 8,
+  "fps": 24,
+  "width": 384,
+  "height": 216,
+  "samples": 4,
+  "adaptive_threshold": 0.1,
+  "lighting": "studio",
+  "rotation_turns": 0.25,
+  "explode": true,
+  "show_tracers": true,
+  "camera_orbit": [-65,-54],
+  "denoise": "external_optional"
+}
