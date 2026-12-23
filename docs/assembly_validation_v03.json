@@ -1,0 +1,33 @@
+{
+  "status": "passed_native_motion_and_framing",
+  "evaluated_transforms": 504,
+  "max_channel_error": 8.425360285002625e-07,
+  "minimum_camera_margin": 0.09692871570587158,
+  "gear_relations": {
+    "output_gear": {
+      "driver_teeth": 24,
+      "follower_teeth": 12,
+      "module": 0.08,
+      "center_distance": 1.44,
+      "initial_phase": 0.26179938779914946,
+      "ratio": -2.0
+    }
+  },
+  "gear_max_errors": {
+    "output_gear": 8.425360285002625e-07
+  },
+  "sections": {
+    "sectioned_sleeve": {
+      "retained_meshes": 1,
+      "removed_meshes": 0,
+      "solver": "Blender Exact"
+    }
+  },
+  "unapproved_aabb_overlap_candidates": {
+    "input_gear | output_shaft": {
+      "first_frame": 6,
+      "frames": 61
+    }
+  },
+  "limitations": "AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+}

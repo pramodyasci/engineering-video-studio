@@ -1,0 +1,11 @@
+{
+  "status": "passed_native_motion_and_framing",
+  "evaluated_transforms": 48,
+  "max_channel_error": 8.742278012618954e-08,
+  "minimum_camera_margin": 0.2559080421924591,
+  "gear_relations": {},
+  "gear_max_errors": {},
+  "sections": {},
+  "unapproved_aabb_overlap_candidates": {},
+  "limitations": "AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+}

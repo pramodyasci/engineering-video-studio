@@ -1,0 +1,114 @@
+{
+  "schema_version": 2,
+  "name": "joint_smoke",
+  "scene": "assembly",
+  "frames": 12,
+  "fps": 24,
+  "width": 384,
+  "height": 216,
+  "samples": 4,
+  "adaptive_threshold": 0.1,
+  "lighting": "studio",
+  "denoise": "external_optional",
+  "motion_end": 0.48,
+  "components": [
+    {
+      "id": "spin",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.3,
+        "length": 0.6
+      },
+      "location": [
+        -1.4,
+        0,
+        1
+      ],
+      "motion": {
+        "kind": "revolute",
+        "turns": 0.25
+      }
+    },
+    {
+      "id": "child",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.2,
+        "length": 0.3
+      },
+      "location": [
+        0.3,
+        0,
+        0.55
+      ],
+      "parent": "spin",
+      "motion": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "slide",
+      "asset": "straight_pipe",
+      "parameters": {
+        "diameter": 0.4,
+        "length": 0.6
+      },
+      "location": [
+        0,
+        0,
+        1
+      ],
+      "motion": {
+        "kind": "prismatic",
+        "travel": [
+          0,
+          0,
+          0.4
+        ]
+      }
+    },
+    {
+      "id": "screw",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.3,
+        "length": 0.6
+      },
+      "location": [
+        1.4,
+        0,
+        1
+      ],
+      "motion": {
+        "kind": "screw",
+        "turns": 0.5,
+        "lead": 0.3
+      },
+      "separation": {
+        "offset": [
+          0,
+          0,
+          0.2
+        ],
+        "start": 0.55,
+        "end": 0.72,
+        "return_start": 0.8,
+        "return_end": 1.0
+      }
+    }
+  ],
+  "camera": {
+    "position": [
+      5.2,
+      -8.6,
+      6.2
+    ],
+    "target": [
+      0,
+      0,
+      1.35
+    ],
+    "ortho_scale": 7.0
+  },
+  "allow_overlap": []
+}

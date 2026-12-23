@@ -1,0 +1,31 @@
+test_motion_reference (test_assembly.AssemblyTests.test_motion_reference) ... ok
+test_order_and_cycle (test_assembly.AssemblyTests.test_order_and_cycle) ... ok
+test_ratio_and_pitch (test_assembly.AssemblyTests.test_ratio_and_pitch) ... ok
+test_reject_bad_schema (test_assembly.AssemblyTests.test_reject_bad_schema) ... ok
+test_schema_and_legacy (test_assembly.AssemblyTests.test_schema_and_legacy) ... ok
+test_timing_and_return (test_assembly.AssemblyTests.test_timing_and_return) ... ok
+test_native_cad_joints (test_assembly.OptionalCadTests.test_native_cad_joints) ... /opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/build123d/objects_curve.py:1353: DeprecationWarning: The 'PointArcTangentLine' object is deprecated and will be removed in a future version.
+  class PointArcTangentLine(BaseEdgeObject):
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/build123d/objects_curve.py:1432: DeprecationWarning: The 'PointArcTangentArc' object is deprecated and will be removed in a future version.
+  class PointArcTangentArc(BaseEdgeObject):
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/build123d/objects_curve.py:1586: DeprecationWarning: The 'ArcArcTangentLine' object is deprecated and will be removed in a future version.
+  class ArcArcTangentLine(BaseEdgeObject):
+/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib/python3.12/site-packages/build123d/objects_curve.py:1682: DeprecationWarning: The 'ArcArcTangentArc' object is deprecated and will be removed in a future version.
+  class ArcArcTangentArc(BaseEdgeObject):
+ok
+test_all_defaults_and_resized (test_assets.AssetTests.test_all_defaults_and_resized) ... ok
+test_catalog (test_assets.AssetTests.test_catalog) ... ok
+test_configurable_gear_and_count (test_assets.AssetTests.test_configurable_gear_and_count) ... ok
+test_obj (test_assets.AssetTests.test_obj) ... ok
+test_reject_invalid (test_assets.AssetTests.test_reject_invalid) ... ok
+test_config (test_core.TestCore.test_config) ... ok
+test_effects (test_core.TestCore.test_effects) ... ok
+test_four_bar (test_core.TestCore.test_four_bar) ... ok
+test_gear_screw (test_core.TestCore.test_gear_screw) ... ok
+test_png (test_core.TestCore.test_png) ... ok
+test_slider_crank (test_core.TestCore.test_slider_crank) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 7.084s
+
+OK

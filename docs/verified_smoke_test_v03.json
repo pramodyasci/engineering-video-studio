@@ -1,0 +1,52 @@
+{
+  "status": "pass",
+  "video": {
+    "codec_name": "h264",
+    "width": 384,
+    "height": 216,
+    "r_frame_rate": "24/1",
+    "duration": "0.500000",
+    "nb_read_frames": "12"
+  },
+  "native_frames": 12,
+  "selected_frames": "raw_frames",
+  "elapsed_seconds_this_run": 22.67,
+  "sha256": "cc70396ef6a67e8c413e2fdacb39e552f10b179e9da07843cd6e635627156e4a",
+  "scene_checks": {
+    "status": "passed_native_motion_and_framing",
+    "evaluated_transforms": 84,
+    "max_channel_error": 8.425360285002625e-07,
+    "minimum_camera_margin": 0.09692871570587158,
+    "gear_relations": {
+      "output_gear": {
+        "driver_teeth": 24,
+        "follower_teeth": 12,
+        "module": 0.08,
+        "center_distance": 1.44,
+        "initial_phase": 0.26179938779914946,
+        "ratio": -2.0
+      }
+    },
+    "gear_max_errors": {
+      "output_gear": 8.425360285002625e-07
+    },
+    "sections": {
+      "sectioned_sleeve": {
+        "retained_meshes": 1,
+        "removed_meshes": 0,
+        "solver": "Blender Exact"
+      }
+    },
+    "unapproved_aabb_overlap_candidates": {
+      "input_gear | output_shaft": {
+        "first_frame": 2,
+        "frames": 9
+      }
+    },
+    "limitations": "AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+  },
+  "limitations": [
+    "Not certified CAD, CFD or collision simulation.",
+    "File verification is not visual quality certification."
+  ]
+}

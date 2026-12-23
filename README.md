@@ -1,4 +1,4 @@
-# Engineering Video Studio — v0.2.0
+# Engineering Video Studio — v0.3.0
 A private, code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
@@ -39,6 +39,18 @@ blender -b --python-exit-code 1 --python scripts/build_shaft_assembly.py -- outp
 
 The OBJ exporter writes an OBJ, MTL and JSON metadata. To customize an asset directly in Blender, use the bridge API described in [Asset Library Guide](docs/ASSET_LIBRARY.md). The collection library is editable mesh geometry, not a live parametric UI; regenerate with different arguments when dimensions change. Default and resized mesh tests verify closed oriented edge topology and positive volume for each individual part. This is not interference or manufacturing certification.
 
+## Master development guideline
+[AGENTS.md](AGENTS.md) is mandatory: inventory existing project resources, check native and upstream alternatives, verify compatibility and rights, test a proof of concept, reuse existing solutions, then write only missing glue. Record decisions in [Reuse Register](docs/REUSE_REGISTER.md).
+
+## Mechanical assembly engine (v0.3)
+Declarative assemblies reuse the original asset generators and Blender's native object hierarchy, F-curves, drivers and Exact Boolean. Supported joint modes: fixed, revolute, prismatic, screw, external spur gear and rotational follow. Staged separation and optional return, static section views, nominal gear pitch validation, frame-by-frame channel validation and conservative overlap warnings.
+```bash
+python -m engineering_studio validate projects/gearbox_assembly.json
+python -m engineering_studio run projects/gearbox_smoke.json --output outputs/gearbox_smoke
+python -m engineering_studio run projects/gearbox_assembly.json --output outputs/gearbox_full --threads 4
+```
+The last command renders a three-second 960x540 sequence at 96 samples with optional external denoising; the full sequence has not been rendered. The optional build123d adapter provides CAD joint placement outside Blender. See [Assembly engine](docs/ASSEMBLY_ENGINE.md) for limitations and schema.
+
 ## Architecture
 | Module | Function |
 |---|---|
@@ -56,7 +68,7 @@ The OBJ exporter writes an OBJ, MTL and JSON metadata. To customize an asset dir
 ## Phase status
 1. Parametric modelling: 50 reusable original visual assets, configurable mesh generators and OBJ export. CAD/STEP import integration planned.
 2. Materials: procedural PBR materials plus CC0 HDRI. Expanded material library planned.
-3. Mechanical animation: deterministic transforms implemented; generic kinematics math tested. Collision detection and certified tooth contact not implemented.
+3. Mechanical animation: declarative assembly system, six motion modes, native drivers and local section views. Conservative overlap warnings, not certified tooth contact or exact mesh collision checks.
 4. Visual effects: analytical math and decorative tracer overlay implemented. Full CFD, liquid, smoke and fire bakes are not implemented/verified.
 5. Rendering: Cycles, lighting, camera, packed HDRI, optional CPU denoiser. Long 1080p/4K production benchmark remains.
 6. Integration: initial end-to-end CLI and machine checks verified. Full visual QA, production templates and automated CI remain planned.

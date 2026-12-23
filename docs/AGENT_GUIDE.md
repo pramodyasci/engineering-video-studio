@@ -1,4 +1,5 @@
 # Operating guide for a coding agent
+Before every feature, follow the mandatory [reuse-first master guideline](../AGENTS.md) and update [the reuse register](REUSE_REGISTER.md).
 1. Define the target machine, shot duration, resolution and engineering fidelity. Document source and units; if dimensions are unknown, label the model illustrative.
 2. Prefer separate rigid meshes and named parent groups. Never modify geometry simply to conceal invalid movement.
 3. Validate job JSON and test equations before opening Blender. Start with smoke test.

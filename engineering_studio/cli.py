@@ -30,7 +30,7 @@ def run_job(args):
     log=out/'pipeline.log';t=time.monotonic();scene=out/'scene.blend'
     if not scene.exists() or not (out/'scene_validation.json').exists():
         print('Building Blender scene...',flush=True)
-        run_cmd([args.blender,'-b','-t',str(args.threads),'--python-exit-code','1','--python',str(ROOT/'scripts/build_scene.py'),'--',str(frozen),str(out)],log)
+        run_cmd([args.blender,'-b','-t',str(args.threads),'--python-exit-code','1','--python',str(ROOT/'scripts'/('build_assembly_scene.py' if cfg['scene']=='assembly' else 'build_scene.py')),'--',str(frozen),str(out)],log)
         if not scene.exists():raise RuntimeError('No scene produced')
     frames=out/'raw_frames';frames.mkdir(exist_ok=True);missing=check_sequence(frames,cfg)
     if missing:

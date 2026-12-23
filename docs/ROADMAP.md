@@ -8,7 +8,11 @@
 - Fifty original parametric visual assets and aligned shaft assembly example implemented; full gearbox template remains planned.
 - Mesh clearance tests and path validation; reference-source metadata.
 - Separate signal overlay from realistic fluid solver.
-## v0.3 — production quality
+## v0.3 — mechanical assembly engine (initial implementation)
+- Permanent reuse-first guideline and tested native Blender assembly, gear drivers and section views.
+- Optional build123d native joint adapter; full CAD import and constraint solving remain pending.
+- Original nominal gearbox with staged separation; overlap warnings require engineering review.
+## v0.4 — production quality
 - Benchmark 30s at 1080p, compare native denoise and CPU fallback.
 - Render budget and per-shot adaptive sample plan, temporal artifact review.
 - Compositing/cutaway overlays, labels, typography, scientific legend.

@@ -3,6 +3,9 @@ import json,math
 from pathlib import Path
 FIELDS={'schema_version','name','scene','frames','fps','width','height','samples','adaptive_threshold','lighting','rotation_turns','explode','show_tracers','camera_orbit','denoise'}
 def validate(c):
+    if isinstance(c,dict) and c.get("schema_version")==2:
+        from .assembly import validate_assembly
+        return validate_assembly(c)
     if not isinstance(c,dict) or set(c)!=FIELDS:raise ValueError('Job must contain exactly documented schema fields')
     if c['schema_version']!=1 or c['scene']!='impeller':raise ValueError('Unsupported scene/schema')
     if not isinstance(c['name'],str) or not c['name'] or not c['name'].replace('_','').replace('-','').isalnum():raise ValueError('Invalid name')
