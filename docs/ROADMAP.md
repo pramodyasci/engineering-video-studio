@@ -3,9 +3,9 @@
 - Config and deterministic scene construction; original impeller template.
 - Native frame renderer, resumable pipeline, encoding and machine QA.
 - Python math tests and short Blender smoke test.
-## v0.2 — accuracy and reusable assets
+## v0.2 — reusable assets (initial implementation complete)
 - CAD/STEP import with geometry/version/units contracts and licensed asset manifests.
-- Gear train, piston, gearbox and assembly template library.
+- Fifty original parametric visual assets and aligned shaft assembly example implemented; full gearbox template remains planned.
 - Mesh clearance tests and path validation; reference-source metadata.
 - Separate signal overlay from realistic fluid solver.
 ## v0.3 — production quality

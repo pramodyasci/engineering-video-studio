@@ -1,0 +1,1381 @@
+[
+  {
+    "id": "spur_12",
+    "category": "gears",
+    "kind": "spur",
+    "label": "Spur gear (12 teeth)",
+    "diameter": 1.6,
+    "length": 0.3,
+    "count": 12,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "spur_24",
+    "category": "gears",
+    "kind": "spur",
+    "label": "Spur gear (24 teeth)",
+    "diameter": 2,
+    "length": 0.33,
+    "count": 24,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "helical_right",
+    "category": "gears",
+    "kind": "helical",
+    "label": "Right-hand helical gear",
+    "diameter": 1.9,
+    "length": 0.45,
+    "count": 20,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "helical_left",
+    "category": "gears",
+    "kind": "helical_left",
+    "label": "Left-hand helical gear",
+    "diameter": 1.9,
+    "length": 0.45,
+    "count": 20,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "herringbone",
+    "category": "gears",
+    "kind": "herringbone",
+    "label": "Herringbone gear",
+    "diameter": 2,
+    "length": 0.65,
+    "count": 20,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "bevel_gear",
+    "category": "gears",
+    "kind": "bevel",
+    "label": "Bevel gear concept",
+    "diameter": 2,
+    "length": 0.5,
+    "count": 18,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "internal_ring",
+    "category": "gears",
+    "kind": "internal",
+    "label": "Internal ring gear",
+    "diameter": 2.5,
+    "length": 0.36,
+    "count": 36,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "rack_gear",
+    "category": "gears",
+    "kind": "rack",
+    "label": "Straight rack",
+    "diameter": 2.4,
+    "length": 0.35,
+    "count": 12,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "worm_gear",
+    "category": "gears",
+    "kind": "worm",
+    "label": "Worm screw concept",
+    "diameter": 0.8,
+    "length": 2,
+    "count": 5,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "sprocket",
+    "category": "gears",
+    "kind": "sprocket",
+    "label": "Chain sprocket concept",
+    "diameter": 1.9,
+    "length": 0.25,
+    "count": 18,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "deep_groove_ball",
+    "category": "bearings",
+    "kind": "ball",
+    "label": "Deep-groove ball bearing",
+    "diameter": 2,
+    "length": 0.42,
+    "count": 10,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "angular_contact",
+    "category": "bearings",
+    "kind": "angular",
+    "label": "Angular-contact bearing concept",
+    "diameter": 2,
+    "length": 0.44,
+    "count": 11,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "cylindrical_roller",
+    "category": "bearings",
+    "kind": "roller",
+    "label": "Cylindrical roller bearing",
+    "diameter": 2,
+    "length": 0.58,
+    "count": 10,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "needle_roller",
+    "category": "bearings",
+    "kind": "needle",
+    "label": "Needle roller bearing",
+    "diameter": 1.6,
+    "length": 0.65,
+    "count": 16,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "tapered_roller",
+    "category": "bearings",
+    "kind": "tapered",
+    "label": "Tapered roller bearing concept",
+    "diameter": 2.2,
+    "length": 0.6,
+    "count": 12,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "thrust_ball",
+    "category": "bearings",
+    "kind": "thrust",
+    "label": "Thrust ball bearing",
+    "diameter": 2,
+    "length": 0.5,
+    "count": 12,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "sleeve_bearing",
+    "category": "bearings",
+    "kind": "sleeve",
+    "label": "Bronze sleeve bearing",
+    "diameter": 1.2,
+    "length": 0.7,
+    "count": 64,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "flanged_bushing",
+    "category": "bearings",
+    "kind": "flanged",
+    "label": "Flanged bronze bushing",
+    "diameter": 1.2,
+    "length": 0.8,
+    "count": 64,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "hex_bolt",
+    "category": "fasteners",
+    "kind": "hex_bolt",
+    "label": "Hex-head bolt",
+    "diameter": 0.55,
+    "length": 1.6,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "socket_cap",
+    "category": "fasteners",
+    "kind": "socket",
+    "label": "Socket-head cap screw",
+    "diameter": 0.5,
+    "length": 1.35,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "button_head",
+    "category": "fasteners",
+    "kind": "button",
+    "label": "Button-head screw",
+    "diameter": 0.46,
+    "length": 1.1,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "countersunk",
+    "category": "fasteners",
+    "kind": "countersunk",
+    "label": "Countersunk screw",
+    "diameter": 0.5,
+    "length": 1.25,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "stud",
+    "category": "fasteners",
+    "kind": "stud",
+    "label": "Threaded stud",
+    "diameter": 0.36,
+    "length": 1.6,
+    "count": 8,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "hex_nut",
+    "category": "fasteners",
+    "kind": "nut",
+    "label": "Hex nut",
+    "diameter": 0.74,
+    "length": 0.32,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "lock_nut",
+    "category": "fasteners",
+    "kind": "locknut",
+    "label": "Nylon-insert locknut",
+    "diameter": 0.74,
+    "length": 0.37,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "flat_washer",
+    "category": "fasteners",
+    "kind": "washer",
+    "label": "Flat washer",
+    "diameter": 0.8,
+    "length": 0.1,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "flange_nut",
+    "category": "fasteners",
+    "kind": "flangenut",
+    "label": "Flange nut",
+    "diameter": 0.88,
+    "length": 0.38,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "spacer",
+    "category": "fasteners",
+    "kind": "spacer",
+    "label": "Tubular spacer",
+    "diameter": 0.55,
+    "length": 0.65,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "shaft",
+    "category": "motion",
+    "kind": "shaft",
+    "label": "Stepped drive shaft",
+    "diameter": 0.63,
+    "length": 2.6,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "crankshaft",
+    "category": "motion",
+    "kind": "crank",
+    "label": "Single-throw crankshaft concept",
+    "diameter": 1.35,
+    "length": 2.3,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "connecting_rod",
+    "category": "motion",
+    "kind": "rod",
+    "label": "Connecting rod",
+    "diameter": 0.8,
+    "length": 2.2,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "piston",
+    "category": "motion",
+    "kind": "piston",
+    "label": "Piston with ring grooves",
+    "diameter": 1.25,
+    "length": 1.1,
+    "count": 64,
+    "material": "aluminium",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "cam",
+    "category": "motion",
+    "kind": "cam",
+    "label": "Eccentric cam",
+    "diameter": 1.4,
+    "length": 0.35,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "shaft_coupling",
+    "category": "motion",
+    "kind": "coupling",
+    "label": "Flexible shaft coupling concept",
+    "diameter": 1.25,
+    "length": 0.7,
+    "count": 8,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "pulley",
+    "category": "motion",
+    "kind": "pulley",
+    "label": "V-groove pulley",
+    "diameter": 1.8,
+    "length": 0.48,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "flywheel",
+    "category": "motion",
+    "kind": "flywheel",
+    "label": "Spoked flywheel",
+    "diameter": 2.2,
+    "length": 0.38,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "straight_pipe",
+    "category": "hydraulic",
+    "kind": "pipe",
+    "label": "Straight pipe",
+    "diameter": 0.8,
+    "length": 2.2,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "pipe_elbow",
+    "category": "hydraulic",
+    "kind": "elbow",
+    "label": "90-degree pipe elbow",
+    "diameter": 0.8,
+    "length": 1.8,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "pipe_tee",
+    "category": "hydraulic",
+    "kind": "tee",
+    "label": "Pipe tee concept",
+    "diameter": 0.8,
+    "length": 1.8,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "pipe_flange",
+    "category": "hydraulic",
+    "kind": "flange",
+    "label": "Bolted pipe flange",
+    "diameter": 1.6,
+    "length": 0.28,
+    "count": 8,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "pipe_union",
+    "category": "hydraulic",
+    "kind": "union",
+    "label": "Hex pipe union",
+    "diameter": 0.85,
+    "length": 1.2,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "ball_valve",
+    "category": "hydraulic",
+    "kind": "valve",
+    "label": "Ball valve cutaway concept",
+    "diameter": 1.15,
+    "length": 1.8,
+    "count": 64,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "hydraulic_cylinder",
+    "category": "hydraulic",
+    "kind": "cylinder",
+    "label": "Hydraulic actuator with rod",
+    "diameter": 1.05,
+    "length": 2.2,
+    "count": 64,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "hose_connector",
+    "category": "hydraulic",
+    "kind": "hose",
+    "label": "Barbed hose connector",
+    "diameter": 0.7,
+    "length": 1.6,
+    "count": 64,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length"
+    ]
+  },
+  {
+    "id": "pump_impeller",
+    "category": "turbines",
+    "kind": "impeller",
+    "label": "Centrifugal pump impeller",
+    "diameter": 2.2,
+    "length": 0.6,
+    "count": 8,
+    "material": "bronze",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "open_impeller",
+    "category": "turbines",
+    "kind": "open_impeller",
+    "label": "Open centrifugal impeller",
+    "diameter": 2,
+    "length": 0.5,
+    "count": 6,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "axial_fan",
+    "category": "turbines",
+    "kind": "axial",
+    "label": "Axial fan rotor",
+    "diameter": 2.3,
+    "length": 0.55,
+    "count": 7,
+    "material": "aluminium",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "turbine_rotor",
+    "category": "turbines",
+    "kind": "rotor",
+    "label": "Turbine rotor concept",
+    "diameter": 2.2,
+    "length": 0.7,
+    "count": 14,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "compressor_disc",
+    "category": "turbines",
+    "kind": "compressor",
+    "label": "Compressor disc concept",
+    "diameter": 2.2,
+    "length": 0.56,
+    "count": 16,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  },
+  {
+    "id": "stator_ring",
+    "category": "turbines",
+    "kind": "stator",
+    "label": "Stator vane ring concept",
+    "diameter": 2.4,
+    "length": 0.6,
+    "count": 12,
+    "material": "steel",
+    "note": "Conceptual visualization; not a certified CAD or manufacturing design.",
+    "units": "scene units",
+    "axis": [
+      0,
+      0,
+      1
+    ],
+    "pivot": [
+      0,
+      0,
+      0
+    ],
+    "license": "MIT",
+    "parameters": [
+      "diameter",
+      "length",
+      "count"
+    ]
+  }
+]

@@ -1,0 +1,5 @@
+PASS: reopened 50 marked asset collections; 50 gallery instances
+Blender 4.3.2
+Read blend: "/workspace/scratch/f88788e3c4bb/engineering-video-studio/assets/library/Engineering_Asset_Library.blend"
+
+Blender quit

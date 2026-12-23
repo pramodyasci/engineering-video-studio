@@ -61,9 +61,23 @@ def main(argv=None):
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('run');p.add_argument('project');p.add_argument('--output',required=True);p.add_argument('--blender',default='blender');p.add_argument('--ffmpeg',default='ffmpeg');p.add_argument('--ffprobe',default='ffprobe');p.add_argument('--threads',type=int,default=4);p.add_argument('--chunk',type=int,default=24);p.add_argument('--oidn',default=None)
     p=sub.add_parser('validate');p.add_argument('project')
+    p=sub.add_parser('assets');a=p.add_subparsers(dest='asset_command',required=True)
+    a.add_parser('list')
+    for cmd in ('inspect','export'):
+        q=a.add_parser(cmd);q.add_argument('asset_id');q.add_argument('--diameter',type=float);q.add_argument('--length',type=float);q.add_argument('--count',type=int)
+        if cmd=='export':q.add_argument('--output',required=True)
     args=parser.parse_args(argv)
     try:
         if args.command=='validate':print(json.dumps(load(args.project),indent=2))
+        elif args.command=='assets':
+            from .asset_catalog import CATALOG
+            from .asset_cli import inspect_asset,export_obj
+            if args.asset_command=='list':print(json.dumps([a.metadata() for a in CATALOG.values()],indent=2))
+            else:
+                params={k:getattr(args,k) for k in ('diameter','length','count') if getattr(args,k) is not None}
+                if args.asset_id not in CATALOG:raise ValueError('Unknown asset '+args.asset_id)
+                result=inspect_asset(args.asset_id,params) if args.asset_command=='inspect' else export_obj(args.asset_id,params,args.output)
+                print(json.dumps(result,indent=2))
         else:
             if args.threads<=0 or args.chunk<=0:raise ValueError('Positive threads / chunk required')
             run_job(args)

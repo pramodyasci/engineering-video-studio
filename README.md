@@ -1,4 +1,4 @@
-# Engineering Video Studio
+# Engineering Video Studio — v0.2.0
 A private, code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
@@ -22,6 +22,23 @@ python -m engineering_studio run projects/impeller.json --output outputs/impelle
 ```
 This applies OIDN's display-referred LDR filter on each PNG; use native Blender HDR denoising with auxiliary passes for high-quality final work when supported. Native denoise is enabled via the project configuration value `native`, and cannot be combined with the standalone filter. No denoiser binary is committed.
 
+## Engineering asset library (v0.2)
+50 original, parameter-driven visual assets: 10 gears, 8 bearings, 10 fasteners, 8 motion components, 8 hydraulic components, and 6 turbine components. The assets are project-independent, created from reusable Python mesh functions, not downloaded manufacturer CAD. The earlier resource packs remain separate.
+
+![Engineering asset gallery](docs/previews/Asset_Gallery.png)
+
+Open `assets/library/Engineering_Asset_Library.blend` in Blender 4.3.2. The collection assets are marked for Asset Browser use; append collections into other projects or configure this folder as a Blender asset library. Each collection has a root pivot at the local origin and separately named rigid parts. The gallery uses instances for display without altering the source collections.
+
+```bash
+python -m engineering_studio assets list
+python -m engineering_studio assets inspect spur_24 --diameter 2.2 --count 30
+python -m engineering_studio assets export spur_24 --diameter 2.2 --count 30 --output outputs/gear.obj
+blender -b --python-exit-code 1 --python scripts/build_asset_library.py -- outputs/asset_library --render
+blender -b --python-exit-code 1 --python scripts/build_shaft_assembly.py -- outputs/shaft_assembly --render
+```
+
+The OBJ exporter writes an OBJ, MTL and JSON metadata. To customize an asset directly in Blender, use the bridge API described in [Asset Library Guide](docs/ASSET_LIBRARY.md). The collection library is editable mesh geometry, not a live parametric UI; regenerate with different arguments when dimensions change. Default and resized mesh tests verify closed oriented edge topology and positive volume for each individual part. This is not interference or manufacturing certification.
+
 ## Architecture
 | Module | Function |
 |---|---|
@@ -37,7 +54,7 @@ This applies OIDN's display-referred LDR filter on each PNG; use native Blender 
 | tests/test_core.py | Unit tests for math, config and file integrity |
 
 ## Phase status
-1. Parametric modelling: working original mesh primitives. CAD/STEP import integration planned.
+1. Parametric modelling: 50 reusable original visual assets, configurable mesh generators and OBJ export. CAD/STEP import integration planned.
 2. Materials: procedural PBR materials plus CC0 HDRI. Expanded material library planned.
 3. Mechanical animation: deterministic transforms implemented; generic kinematics math tested. Collision detection and certified tooth contact not implemented.
 4. Visual effects: analytical math and decorative tracer overlay implemented. Full CFD, liquid, smoke and fire bakes are not implemented/verified.

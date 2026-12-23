@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "evaluated_part_transforms": 288,
+  "max_axis_error": 1.1802962340823342e-07,
+  "minimum_camera_margin": 0.06797939538955688,
+  "nominal_gear_radial_clearance": 0.0068000000000000005,
+  "nominal_bearing_radial_clearance": 0.005750000000000033,
+  "limits": "No mesh-level collision analysis or load certification."
+}
