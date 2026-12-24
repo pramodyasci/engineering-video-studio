@@ -1,0 +1,101 @@
+{
+  "status": "pass",
+  "video": {
+    "codec_name": "h264",
+    "width": 480,
+    "height": 270,
+    "r_frame_rate": "12/1",
+    "duration": "4.000000",
+    "nb_read_frames": "48"
+  },
+  "native_frames": 48,
+  "selected_frames": "denoised_frames",
+  "denoise_method": "external_oidn",
+  "elapsed_seconds_this_run": 143.27,
+  "sha256": "519cb1a0ad789724c5ab72862dbba4a2550e073c1047a0e859bcf258a0526b7c",
+  "scene_checks": {
+    "status": "passed_native_motion_and_framing",
+    "evaluated_transforms": 336,
+    "max_channel_error": 8.425360285002625e-07,
+    "minimum_camera_margin": 0.12421821057796478,
+    "cinematic": {
+      "arc_degrees": 0,
+      "seed": 17,
+      "animated_seed": false,
+      "indirect_clamp": 4,
+      "caustics": false,
+      "motion_blur": 0,
+      "finished_materials": [
+        "EVS steel"
+      ]
+    },
+    "shot_margins": {
+      "establish": 0.19489142298698425,
+      "bearing_detail": 0.12582659721374512,
+      "separation": 0.12421821057796478
+    },
+    "geometry_backend_checks": {
+      "sectioned_sleeve": {
+        "name": "sleeve",
+        "source_materials": [
+          "steel"
+        ],
+        "dimensions_scene_units": [
+          1.7200000286102295,
+          1.7200000286102295,
+          0.7200000286102295
+        ],
+        "bounds": [
+          [
+            -0.8600000143051147,
+            -0.8600000143051147,
+            -0.36000001430511475
+          ],
+          [
+            0.8600000143051147,
+            0.8600000143051147,
+            0.36000001430511475
+          ]
+        ],
+        "volume_scene_units3": 0.7055134956792565,
+        "genus": 1.0,
+        "welded_vertices": 256,
+        "manifold": true,
+        "backend": "Sculta WASM 0.4.8",
+        "glb_sha256": "132d63c3b4728994188f9c5dfffc5cc0b6684af98617458552a5b2a7cadd2613"
+      }
+    },
+    "proven_disjoint_aabb_candidates": {
+      "input_gear | output_shaft": {
+        "frames": 38,
+        "minimum_xy_disk_gap": 0.21499990254107232
+      }
+    },
+    "gear_relations": {
+      "output_gear": {
+        "driver_teeth": 24,
+        "follower_teeth": 12,
+        "module": 0.08,
+        "center_distance": 1.44,
+        "initial_phase": 0.26179938779914946,
+        "ratio": -2.0
+      }
+    },
+    "gear_max_errors": {
+      "output_gear": 8.425360285002625e-07
+    },
+    "sections": {
+      "sectioned_sleeve": {
+        "retained_meshes": 1,
+        "removed_meshes": 0,
+        "solver": "Blender Exact"
+      }
+    },
+    "unapproved_aabb_overlap_candidates": {},
+    "limitations": "Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+  },
+  "limitations": [
+    "Not certified CAD, CFD or collision simulation.",
+    "File verification is not visual quality certification."
+  ]
+}

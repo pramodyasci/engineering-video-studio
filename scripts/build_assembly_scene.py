@@ -6,11 +6,13 @@ from mathutils import Vector
 from bpy_extras.object_utils import world_to_camera_view
 ROOT=pathlib.Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT))
 from engineering_studio.assembly import load_assembly,order_nodes,gear_reference,separation_at,expected_motion
+from engineering_studio.shots import active_shot
+from engineering_studio.sculta import glb_valid
 from engineering_studio.kinematics import smoothstep, screw_travel
-from blender_modules.asset_bridge import collection_asset,instance
-from blender_modules.cinematic import aim,world_hdri,studio_lights,cycles_preset
+from blender_modules.asset_bridge import collection_asset,instance,sculta_pipe_collection
+from blender_modules.cinematic import aim,world_hdri,studio_lights,cycles_preset,assembly_cinematic,native_shot_cameras
 from blender_modules.geometry import box
-from blender_modules.materials import mat
+from blender_modules.materials import mat,machined_finish
 args=sys.argv[sys.argv.index('--')+1:];cfg=load_assembly(args[0]);out=pathlib.Path(args[1]).resolve();out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
 def native_section(collection,section):
@@ -40,9 +42,15 @@ def native_section(collection,section):
     return {'retained_meshes':count,'removed_meshes':removed,'solver':'Blender Exact'}
 def driver(target,path,index,src,expression):
     fc=target.driver_add(path,index);d=fc.driver;d.type='SCRIPTED';v=d.variables.new();v.name='theta';v.type='SINGLE_PROP';v.targets[0].id=src;v.targets[0].data_path='rotation_euler[2]';d.expression=expression
-by={n['id']:n for n in cfg['components']};order=order_nodes(cfg['components']);objects={};roots={};pivots={};sections={};gears={}
+by={n['id']:n for n in cfg['components']};order=order_nodes(cfg['components']);objects={};roots={};pivots={};sections={};gears={};backend_checks={}
 for n in order:
-    k=n['id'];collection,pivot,parts=collection_asset(n['asset'],n['parameters'],mark=False)
+    k=n['id']
+    if n.get('geometry_backend')=='sculta':
+        folder=out/'sculta'/k;glb=folder/'sleeve.glb'
+        report=json.loads((folder/'sleeve.json').read_text())
+        if glb_valid(glb)!=report['glb_sha256']:raise ValueError('Sculta GLB fingerprint mismatch')
+        collection,pivot,backend_checks[k]=sculta_pipe_collection(glb,n['parameters'],report)
+    else:collection,pivot,parts=collection_asset(n['asset'],n['parameters'],mark=False)
     if 'section' in n:sections[k]=native_section(collection,n['section'])
     r=bpy.data.objects.new(k+' | placement',None);s.collection.objects.link(r);r.location=n['location'];r.rotation_euler=n.get('rotation',[0,0,0])
     if n.get('parent'):r.parent=pivots[n['parent']]
@@ -64,16 +72,27 @@ for n in order:
             for fc in o.animation_data.action.fcurves:
                 for kp in fc.keyframe_points:kp.interpolation='LINEAR'
 # Stage, camera and native lighting presets.
-base=mat('Stage graphite',(.045,.07,.1),.35,.4)
+base=mat('Stage graphite',(.025,.034,.045),.05,.58) if 'cinematic' in cfg else mat('Stage graphite',(.045,.07,.1),.35,.4)
 box('Display plinth',(0,0,-.14),(5.6,3.2,.24),base,.04);box('Studio floor',(0,0,-.30),(100,100,.1),base,0)
 cd=bpy.data.cameras.new('Assembly camera');cam=bpy.data.objects.new('Assembly camera',cd);s.collection.objects.link(cam);s.camera=cam
 cam.location=cfg['camera']['position'];aim(cam,cfg['camera']['target']);cd.type='ORTHO';cd.ortho_scale=cfg['camera']['ortho_scale']
 world_hdri(ROOT/'assets/hdri/blocky_photo_studio_2k.hdr',.30,.25);studio_lights(cfg['lighting'],cfg['camera']['target']);cycles_preset(s,'review',cfg['denoise']=='native')
 s.cycles.samples=cfg['samples'];s.cycles.adaptive_threshold=cfg['adaptive_threshold'];s.render.resolution_x=cfg['width'];s.render.resolution_y=cfg['height'];s.render.fps=cfg['fps'];s.frame_start=1;s.frame_end=cfg['frames'];s.render.image_settings.color_mode='RGB';s.render.filepath='//frames/frame_'
+cinema=None
+if 'cinematic' in cfg:
+    cinema=assembly_cinematic(s,cam,cfg)
+    cinema['finished_materials']=[m.name for m in bpy.data.materials if cfg['cinematic']['machined_finish'] and machined_finish(m)]
+shot_cameras=native_shot_cameras(s,cfg['shots']) if 'shots' in cfg else {}
+shot_margins={k:1. for k in shot_cameras}
 # Check evaluated native motion channels and world-space conservative AABBs at every rendered frame.
-allowed={tuple(sorted(p)) for p in cfg['allow_overlap']};warnings={};checks=0;maxerr=0.;margin=1.;gear_errors={k:0. for k in gears}
+allowed={tuple(sorted(p)) for p in cfg['allow_overlap']};warnings={};clearance_proofs={};checks=0;maxerr=0.;margin=1.;gear_errors={k:0. for k in gears}
 for f in range(1,cfg['frames']+1):
     u=(f-1)/(cfg['frames']-1);s.frame_set(f);bpy.context.view_layer.update();deps=bpy.context.evaluated_depsgraph_get();known={};aabbs={}
+    shot=active_shot(cfg['shots'],f) if shot_cameras else None
+    active_cam=shot_cameras[shot['id']] if shot else cam
+    if s.camera!=active_cam:raise RuntimeError('Native timeline camera marker did not switch at frame '+str(f))
+    frame_margin=1.
+    visible=set(shot['visible']) if shot else set(objects)
     for n in order:
         k=n['id'];j=pivots[k].evaluated_get(deps);r=roots[k].evaluated_get(deps);theta,travel=expected_motion(n,u,cfg['motion_end'],known,by);known[k]=(theta,travel)
         error=max(abs(j.rotation_euler.z-theta),(j.location-Vector(travel)).length,(r.location-Vector(n['location'])-Vector(separation_at(n,u))).length)
@@ -84,16 +103,42 @@ for f in range(1,cfg['frames']+1):
             if o.type!='MESH':continue
             for v in o.bound_box:
                 pt=ob.matrix_world @ o.matrix_world @ Vector(v);pts.append(pt)
-                q=world_to_camera_view(s,cam,pt);margin=min(margin,q.x,1-q.x,q.y,1-q.y)
+                if k in visible:
+                    q=world_to_camera_view(s,active_cam,pt)
+                    if q.z<=0:raise ValueError('Framing target behind camera')
+                    frame_margin=min(frame_margin,q.x,1-q.x,q.y,1-q.y)
         aabbs[k]=([min(v[i] for v in pts) for i in range(3)],[max(v[i] for v in pts) for i in range(3)])
-    ids=list(aabbs)
+    margin=min(margin,frame_margin)
+    if shot:shot_margins[shot['id']]=min(shot_margins[shot['id']],frame_margin)
+    ids=list(aabbs);candidate_pairs=[]
     for i,a in enumerate(ids):
         for b in ids[i+1:]:
             pair=tuple(sorted((a,b)))
             if pair in allowed:continue
             aa,bb=aabbs[a],aabbs[b]
-            if all(min(aa[1][j],bb[1][j])-max(aa[0][j],bb[0][j])>1e-5 for j in range(3)):warnings.setdefault(' | '.join(pair),[]).append(f)
+            if all(min(aa[1][j],bb[1][j])-max(aa[0][j],bb[0][j])>1e-5 for j in range(3)):candidate_pairs.append((a,b,pair))
+    # AABB overlaps can be false positives: bound the actual evaluated instance
+    # vertices (including modifiers) in world-XY disks about each component pivot.
+    if candidate_pairs:
+        centers={k:objects[k].evaluated_get(deps).matrix_world.translation.copy() for k in ids}
+        needed={k for a,b,pair in candidate_pairs for k in (a,b)}
+        radii={k:0. for k in needed};counts={k:0 for k in needed}
+        for inst in deps.object_instances:
+            if not inst.is_instance or not inst.parent or inst.object.type!='MESH':continue
+            k=inst.parent.original.name
+            if k not in needed:continue
+            matrix=inst.matrix_world.copy();c=centers[k]
+            for vertex in inst.object.data.vertices:
+                pt=matrix@vertex.co
+                radii[k]=max(radii[k],math.hypot(pt.x-c.x,pt.y-c.y));counts[k]+=1
+        for a,b,pair in candidate_pairs:
+            key=' | '.join(pair);ca,cb=centers[a],centers[b]
+            gap=math.hypot(ca.x-cb.x,ca.y-cb.y)-radii[a]-radii[b]
+            if counts[a] and counts[b] and gap>1e-5:
+                proof=clearance_proofs.setdefault(key,{'frames':0,'minimum_xy_disk_gap':gap})
+                proof['frames']+=1;proof['minimum_xy_disk_gap']=min(proof['minimum_xy_disk_gap'],gap)
+            else:warnings.setdefault(key,[]).append(f)
 if maxerr>1e-4:raise RuntimeError('Native motion validation failed: '+str(maxerr))
-if margin<.015:raise RuntimeError('Camera framing below margin: '+str(margin))
+if margin<.015:raise RuntimeError('Camera framing below margin: '+str(margin)+' shot margins='+str(shot_margins))
 s.frame_set(1);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/'scene.blend'),compress=True)
-(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))
+(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'cinematic':cinema,'shot_margins':shot_margins,'geometry_backend_checks':backend_checks,'proven_disjoint_aabb_candidates':clearance_proofs,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))

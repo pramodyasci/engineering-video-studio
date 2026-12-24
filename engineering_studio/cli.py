@@ -19,7 +19,18 @@ def run_cmd(cmd,log=None):
 def require(tool):
     if not shutil.which(tool):raise RuntimeError(f'Missing executable: {tool}')
 def run_job(args):
-    cfg=load(args.project);out=pathlib.Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
+    cfg=load(args.project)
+    backend_nodes=[n for n in cfg.get('components',[]) if n.get('geometry_backend')=='sculta']
+    command=None
+    if backend_nodes:
+        if not args.sculta_runtime:raise ValueError('Sculta component requires --sculta-runtime PATH')
+        from .sculta import verify_runtime
+        command=verify_runtime(args.sculta_runtime)
+    # Fail before expensive native rendering if selected post-processing cannot run.
+    if cfg['denoise']=='oidn' and not args.oidn:raise ValueError('OIDN mode requires --oidn /path/to/oidnDenoise')
+    if args.oidn and cfg['denoise'] in ('native','off','nlmeans'):raise ValueError('OIDN is incompatible with selected denoise mode')
+    if args.oidn:require(args.oidn)
+    out=pathlib.Path(args.output).resolve();out.mkdir(parents=True,exist_ok=True)
     job=out/'job.json';fp=fingerprint(cfg)
     if job.exists():
         if json.loads(job.read_text())['fingerprint']!=fp:raise RuntimeError('Existing output belongs to a different job; choose another output directory.')
@@ -29,6 +40,10 @@ def run_job(args):
     frozen=out/'project.json';frozen.write_text(json.dumps(cfg,indent=2))
     log=out/'pipeline.log';t=time.monotonic();scene=out/'scene.blend'
     if not scene.exists() or not (out/'scene_validation.json').exists():
+        if backend_nodes:
+            from .sculta import pipe_spec, export_geometry
+            for n in backend_nodes:
+                export_geometry(command,pipe_spec(n['parameters']),out/'sculta'/n['id'])
         print('Building Blender scene...',flush=True)
         run_cmd([args.blender,'-b','-t',str(args.threads),'--python-exit-code','1','--python',str(ROOT/'scripts'/('build_assembly_scene.py' if cfg['scene']=='assembly' else 'build_scene.py')),'--',str(frozen),str(out)],log)
         if not scene.exists():raise RuntimeError('No scene produced')
@@ -41,6 +56,10 @@ def run_job(args):
             print(f'Rendered through batch ending at frame {batch[-1]}',flush=True)
     if check_sequence(frames,cfg):raise RuntimeError('Raw sequence validation failed')
     use=frames
+    if cfg['denoise']=='nlmeans':
+        if args.oidn:raise ValueError('Choose either nlmeans or OIDN, not both')
+        from .postprocess import nlmeans_sequence
+        use=out/'denoised_frames';nlmeans_sequence(frames,use,cfg,args.ffmpeg,args.threads,log)
     if args.oidn:
         if cfg['denoise']=='native':raise ValueError('Do not apply standalone LDR denoising after native denoising')
         if cfg['denoise']=='off':raise ValueError('Project has denoise disabled')
@@ -48,18 +67,18 @@ def run_job(args):
         from .denoise_frames import denoise
         use=out/'denoised_frames';use.mkdir(exist_ok=True)
         for i in range(1,cfg['frames']+1):
-            name=f'frame_{i:06d}.png';denoise(frames/name,use/name,args.oidn)
+            name=f'frame_{i:06d}.png';denoise(frames/name,use/name,args.oidn,threads=args.threads)
         if check_sequence(use,cfg):raise RuntimeError('Denoised sequence invalid')
     dest=out/'video.mp4';tmp=out/'video.tmp.mp4'
     print('Encoding and validating...',flush=True)
     run_cmd([args.ffmpeg,'-v','error','-y','-framerate',str(cfg['fps']),'-start_number','1','-i',str(use/'frame_%06d.png'),'-frames:v',str(cfg['frames']),'-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(tmp)],log)
     video=validate_video(tmp,cfg,args.ffprobe,args.ffmpeg);tmp.replace(dest)
-    report={'status':'pass','video':video,'native_frames':cfg['frames'],'selected_frames':use.name,'elapsed_seconds_this_run':round(time.monotonic()-t,2),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'scene_checks':json.loads((out/'scene_validation.json').read_text()),'limitations':['Not certified CAD, CFD or collision simulation.','File verification is not visual quality certification.']}
+    report={'status':'pass','video':video,'native_frames':cfg['frames'],'selected_frames':use.name,'denoise_method':'ffmpeg_nlmeans' if cfg['denoise']=='nlmeans' else ('external_oidn' if args.oidn else ('native' if cfg['denoise']=='native' else 'none')),'elapsed_seconds_this_run':round(time.monotonic()-t,2),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'scene_checks':json.loads((out/'scene_validation.json').read_text()),'limitations':['Not certified CAD, CFD or collision simulation.','File verification is not visual quality certification.']}
     (out/'qa_report.json').write_text(json.dumps(report,indent=2));print(json.dumps(report,indent=2))
 def main(argv=None):
     parser=argparse.ArgumentParser(prog='engineering-studio')
     sub=parser.add_subparsers(dest='command',required=True)
-    p=sub.add_parser('run');p.add_argument('project');p.add_argument('--output',required=True);p.add_argument('--blender',default='blender');p.add_argument('--ffmpeg',default='ffmpeg');p.add_argument('--ffprobe',default='ffprobe');p.add_argument('--threads',type=int,default=4);p.add_argument('--chunk',type=int,default=24);p.add_argument('--oidn',default=None)
+    p=sub.add_parser('run');p.add_argument('project');p.add_argument('--output',required=True);p.add_argument('--blender',default='blender');p.add_argument('--ffmpeg',default='ffmpeg');p.add_argument('--ffprobe',default='ffprobe');p.add_argument('--threads',type=int,default=4);p.add_argument('--chunk',type=int,default=24);p.add_argument('--oidn',default=None);p.add_argument('--sculta-runtime',default=None)
     p=sub.add_parser('validate');p.add_argument('project')
     p=sub.add_parser('assets');a=p.add_subparsers(dest='asset_command',required=True)
     a.add_parser('list')

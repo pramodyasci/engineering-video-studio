@@ -26,6 +26,19 @@ No Phase 1–5 archives were downloaded again for v0.3. Only application glue, s
 Validation: 18 unit tests passed, including native build123d revolute and linear joints. The twelve-frame Blender gearbox video decoded successfully; 84 component-frame channels checked (maximum error 8.43e-7). Static Exact Boolean retained a manifold sleeve mesh. One conservative bounding-box candidate remains for the input gear and output shaft. The noisy four-sample smoke is not production quality.
 The 72-frame scene checked 504 component-frame channels; a separate joint smoke checked 48 channels without dependency-cycle warnings. A native denoising trial failed (Blender build lacks OIDN), so the example uses higher samples and optional external denoising rather than a new custom denoiser.
 
+## v0.4 cinematic quality
+| Capability | Existing candidate | Decision / verification |
+|---|---|---|
+| Ray-tracing denoise | Intel OIDN official 2.3.3 CPU binary | Downloaded runtime only (not source repository again); tested existing PFM/LDR adapter on actual v0.3 frame. Native Blender build did not support OIDN. Pinned observed archive hash and tested cached setup path. |
+| Alternative denoise | Installed FFmpeg spatial NLMeans | Tested s=3 and s=5 on existing noisy frame; s=4 selected as moderate fallback. Avoid temporal averaging for moving mechanisms. |
+| Noise controls | Blender Cycles adaptive sampling, seed, indirect clamp, native light tree | Reuse native options, disable caustics for metallic studio shot; document nonphysical approximation; no new renderer. |
+| Material quality | Native Principled BSDF and existing procedural material palette | Reuse shaders with stable part-local roughness modulation and reduced bump strength; no new material system or unlicensed textures. |
+| Cinematic camera | Existing native orbit helper + per-frame framing validation | Reuse existing eased orbit and native keyframes. |
+| Color management | Existing Blender AgX | Keep existing built-in transform; OpenColorIO/ACES upstream references retained, no redundant color pipeline. |
+| BlenderProc | Earlier Phase 5 reference | Not necessary for current native Blender scene and render workflow; do not add dependency just to duplicate scene management. |
+
+References: https://docs.blender.org/manual/en/4.3/render/cycles/optimizations/reducing_noise.html ; https://docs.blender.org/manual/en/4.3/render/cycles/render_settings/sampling.html ; https://ffmpeg.org/ffmpeg-filters.html#nlmeans ; https://www.openimagedenoise.org/documentation.html .
+
 ## v0.4 optional upstream candidates (2026-12-24)
 | Capability | Existing candidate | Decision / verification |
 |---|---|---|
@@ -33,3 +46,13 @@ The 72-frame scene checked 504 component-frame channels; a separate joint smoke 
 | Cinematography planning | AustinZ21 cinematic-skills, https://github.com/AustinZ21/cinematic-skills (MIT) | Accepted for evaluation; adapt shot-director guidance into project-specific shot specifications that call existing native Blender animation. Correct and validate skill metadata on a local copy after obtaining it. Not installed or tested. |
 | 2.5D depth and finishing | cinematic-skills still-to-film (MIT; separate dependency/model terms) | Optional use for establishing/background shots only; do not substitute estimated depth for dimensionally accurate CAD, full 3D components or physical motion. CPU deep-model cost and dependency licenses must be measured/reviewed. |
 Source(s) inspected: upstream README, skill documentation and cinematic-skills NOTICE. No existing copy found in workspace. HTTPS git access failed certificate validation. See [evaluation gates](OPTIONAL_INTEGRATIONS.md); do not add mandatory dependencies or vendor upstream code before those pass.
+
+## v0.4 verified implementation (supersedes candidate status above)
+| Capability | Existing candidate | Decision / verification |
+|---|---|---|
+| Strict polygonal solid generation and GLB | Sculta 0.4.8 at f583f63fc70c6fd9e571703e776b871326f46931 | Optional subprocess adapter for straight_pipe sleeve only; pinned runtime version + Git blob checks; standalone strict topology/dimensions and two matched benchmarks. Runtime and GPL-3.0-or-later license remain separate in ignored tools/. Original catalog stays default. |
+| GLB round trip | Blender native glTF importer + original asset bridge | Reuse native importing and existing material/collection workflow; validate welded manifold, pivot/scale/volume, and native Exact Boolean section. |
+| Multi-shot direction | cinematic-skills shot-director at 0e5b3fe575740cd022d9ffdec7b7568684c885a5 + Blender camera markers/F-curves | Reuse the MIT reference (LICENSE and NOTICE preserved, validated YAML); three native shots, existing orbit reused, explicit contiguous shot ranges and framing checks. |
+| AABB false positives | Existing evaluated Blender instance meshes and mathematical bounding disks | For evaluated mesh-instance candidates, show positive enclosing-disk distance on evaluated frames; keep any unresolved candidates visible. Not a general mesh intersection solver. |
+| 2.5D still-to-film | Upstream guidance, no runtime | Deferred; depth inference is not engineering CAD, and extra model/runtime costs are not warranted for this scene. |
+Measured benchmark and render details are in [V04_VALIDATION.md](V04_VALIDATION.md). No previous resource pack downloaded again.

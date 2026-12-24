@@ -1,0 +1,208 @@
+{
+  "schema_version": 2,
+  "name": "gearbox_cinematic_1080p",
+  "scene": "assembly",
+  "frames": 96,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "samples": 192,
+  "adaptive_threshold": 0.01,
+  "lighting": "studio",
+  "denoise": "oidn",
+  "motion_end": 0.48,
+  "components": [
+    {
+      "id": "driver_shaft",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.7,
+        "length": 2.2
+      },
+      "location": [
+        -0.72,
+        0,
+        1.12
+      ],
+      "motion": {
+        "kind": "revolute",
+        "turns": 0.85
+      }
+    },
+    {
+      "id": "input_gear",
+      "asset": "spur_24",
+      "parameters": {
+        "diameter": 2.08,
+        "count": 24,
+        "length": 0.3
+      },
+      "location": [
+        -0.72,
+        0,
+        1.52
+      ],
+      "motion": {
+        "kind": "follow",
+        "source": "driver_shaft"
+      },
+      "separation": {
+        "offset": [
+          0,
+          0,
+          0.72
+        ],
+        "start": 0.52,
+        "end": 0.76
+      }
+    },
+    {
+      "id": "output_gear",
+      "asset": "spur_12",
+      "parameters": {
+        "diameter": 1.12,
+        "count": 12,
+        "length": 0.3
+      },
+      "location": [
+        0.72,
+        0,
+        1.52
+      ],
+      "motion": {
+        "kind": "gear",
+        "source": "input_gear"
+      },
+      "separation": {
+        "offset": [
+          0,
+          0,
+          1.1
+        ],
+        "start": 0.68,
+        "end": 0.96
+      }
+    },
+    {
+      "id": "output_shaft",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.37,
+        "length": 2.2
+      },
+      "location": [
+        0.72,
+        0,
+        1.12
+      ],
+      "motion": {
+        "kind": "follow",
+        "source": "output_gear"
+      }
+    },
+    {
+      "id": "input_bearing",
+      "asset": "deep_groove_ball",
+      "parameters": {
+        "diameter": 1.28,
+        "length": 0.3
+      },
+      "location": [
+        -0.72,
+        0,
+        1.08
+      ],
+      "motion": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "output_bearing",
+      "asset": "deep_groove_ball",
+      "parameters": {
+        "diameter": 0.7,
+        "length": 0.3
+      },
+      "location": [
+        0.72,
+        0,
+        1.08
+      ],
+      "motion": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "sectioned_sleeve",
+      "asset": "straight_pipe",
+      "parameters": {
+        "diameter": 1.72,
+        "length": 0.72
+      },
+      "location": [
+        -0.72,
+        0,
+        0.94
+      ],
+      "motion": {
+        "kind": "fixed"
+      },
+      "section": {
+        "axis": "Y",
+        "offset": 0,
+        "keep": "positive"
+      }
+    }
+  ],
+  "camera": {
+    "position": [
+      5.2,
+      -8.6,
+      6.2
+    ],
+    "target": [
+      0,
+      0,
+      1.35
+    ],
+    "ortho_scale": 7.0
+  },
+  "allow_overlap": [
+    [
+      "driver_shaft",
+      "input_gear"
+    ],
+    [
+      "driver_shaft",
+      "input_bearing"
+    ],
+    [
+      "driver_shaft",
+      "sectioned_sleeve"
+    ],
+    [
+      "input_bearing",
+      "sectioned_sleeve"
+    ],
+    [
+      "input_gear",
+      "output_gear"
+    ],
+    [
+      "output_shaft",
+      "output_gear"
+    ],
+    [
+      "output_shaft",
+      "output_bearing"
+    ]
+  ],
+  "cinematic": {
+    "arc_degrees": 22,
+    "machined_finish": true,
+    "seed": 17,
+    "animated_seed": false,
+    "indirect_clamp": 4,
+    "motion_blur": 0
+  }
+}

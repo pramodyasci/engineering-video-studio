@@ -13,18 +13,19 @@ def write_pfm(path, rgb):
         np.flipud(rgb).astype('<f4').tofile(f)
 def read_pfm(path):
     with open(path,'rb') as f:
-        assert f.readline().strip()==b'PF'
+        if f.readline().strip()!=b'PF':raise ValueError('Expected RGB PFM')
         w,h=map(int,f.readline().split());scale=float(f.readline())
         a=np.fromfile(f,dtype='<f4' if scale<0 else '>f4')
-    assert a.size==w*h*3
+    if a.size!=w*h*3 or not np.isfinite(scale) or scale==0:raise ValueError('Invalid PFM data')
     return np.flipud(a.reshape(h,w,3))*abs(scale)
-def denoise(src,dest,exe):
+def denoise(src,dest,exe,threads=4):
     im=Image.open(src).convert('RGB');a=np.asarray(im,dtype=np.float32)/255
     with tempfile.TemporaryDirectory() as tmp:
         inp=pathlib.Path(tmp)/'in.pfm';out=pathlib.Path(tmp)/'out.pfm'
         write_pfm(inp,a)
-        subprocess.run([exe,'--device','cpu','--ldr',str(inp),'--srgb','--output',str(out),'--threads','4','--quality','high','--verbose','0'],check=True)
-        b=read_pfm(out);assert b.shape==a.shape and np.isfinite(b).all()
+        subprocess.run([exe,'--device','cpu','--ldr',str(inp),'--srgb','--output',str(out),'--threads',str(threads),'--quality','high','--verbose','0'],check=True)
+        b=read_pfm(out)
+        if b.shape!=a.shape or not np.isfinite(b).all():raise ValueError('Invalid OIDN output')
         dest.parent.mkdir(parents=True,exist_ok=True);Image.fromarray((np.clip(b,0,1)*255+.5).astype(np.uint8)).save(dest)
     return float(np.mean(np.abs(a-b)))
 if __name__=='__main__':

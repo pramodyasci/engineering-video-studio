@@ -1,0 +1,392 @@
+{
+  "hardware": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "logical_cpus": 9,
+    "ram_gib": 9.76
+  },
+  "versions": {
+    "Sculta": "0.4.8 (WASM/Node)",
+    "Blender": "Blender 4.3.2"
+  },
+  "fixtures": {
+    "flange": {
+      "sculta": {
+        "cold_trials": [
+          {
+            "wall_seconds": 0.2150020209999184,
+            "sampled_peak_tree_rss_mib": 72.3046875,
+            "glb_bytes": 46820
+          },
+          {
+            "wall_seconds": 0.20567425600006572,
+            "sampled_peak_tree_rss_mib": 69.4765625,
+            "glb_bytes": 46820
+          },
+          {
+            "wall_seconds": 0.23696895400007634,
+            "sampled_peak_tree_rss_mib": 73.359375,
+            "glb_bytes": 46820
+          },
+          {
+            "wall_seconds": 0.21034197900007712,
+            "sampled_peak_tree_rss_mib": 71.30078125,
+            "glb_bytes": 46820
+          },
+          {
+            "wall_seconds": 0.19920217399999274,
+            "sampled_peak_tree_rss_mib": 71.74609375,
+            "glb_bytes": 46820
+          }
+        ],
+        "warm_trials": [
+          {
+            "seconds": 0.03794686000000001,
+            "glb_bytes": 46820,
+            "volume_mm3": 53475.9791396641,
+            "genus": 5,
+            "dimensions_mm": [
+              100,
+              60,
+              10.000000000000002
+            ]
+          },
+          {
+            "seconds": 0.03504496499999999,
+            "glb_bytes": 46820,
+            "volume_mm3": 53475.9791396641,
+            "genus": 5,
+            "dimensions_mm": [
+              100,
+              60,
+              10.000000000000002
+            ]
+          },
+          {
+            "seconds": 0.031197700999999994,
+            "glb_bytes": 46820,
+            "volume_mm3": 53475.9791396641,
+            "genus": 5,
+            "dimensions_mm": [
+              100,
+              60,
+              10.000000000000002
+            ]
+          },
+          {
+            "seconds": 0.034406137999999996,
+            "glb_bytes": 46820,
+            "volume_mm3": 53475.9791396641,
+            "genus": 5,
+            "dimensions_mm": [
+              100,
+              60,
+              10.000000000000002
+            ]
+          },
+          {
+            "seconds": 0.03224306200000001,
+            "glb_bytes": 46820,
+            "volume_mm3": 53475.9791396641,
+            "genus": 5,
+            "dimensions_mm": [
+              100,
+              60,
+              10.000000000000002
+            ]
+          }
+        ],
+        "warm_process": {
+          "wall_seconds": 0.3649209200000314,
+          "sampled_peak_tree_rss_mib": 72.46875
+        },
+        "cold_median_seconds": 0.210342,
+        "cold_median_rss_mib": 71.746094,
+        "warm_median_seconds": 0.034406
+      },
+      "blender": {
+        "cold_trials": [
+          {
+            "wall_seconds": 2.315761790000124,
+            "sampled_peak_tree_rss_mib": 250.46484375,
+            "glb_bytes": 71964
+          },
+          {
+            "wall_seconds": 2.04555434100007,
+            "sampled_peak_tree_rss_mib": 239.4921875,
+            "glb_bytes": 71964
+          },
+          {
+            "wall_seconds": 2.096777202999874,
+            "sampled_peak_tree_rss_mib": 254.98828125,
+            "glb_bytes": 71964
+          },
+          {
+            "wall_seconds": 2.0274315920000845,
+            "sampled_peak_tree_rss_mib": 237.80859375,
+            "glb_bytes": 71964
+          },
+          {
+            "wall_seconds": 2.0192083970000567,
+            "sampled_peak_tree_rss_mib": 233.234375,
+            "glb_bytes": 71964
+          }
+        ],
+        "warm_trials": [
+          {
+            "seconds": 0.3749076659998991,
+            "glb_bytes": 71964,
+            "volume_m3": 5.3475977257987857e-05,
+            "genus": 5.0,
+            "dimensions_m": [
+              0.10000000149011612,
+              0.05999999865889549,
+              0.009999999776482582
+            ]
+          },
+          {
+            "seconds": 0.3709342669999387,
+            "glb_bytes": 71964,
+            "volume_m3": 5.3475977257987857e-05,
+            "genus": 5.0,
+            "dimensions_m": [
+              0.10000000149011612,
+              0.05999999865889549,
+              0.009999999776482582
+            ]
+          },
+          {
+            "seconds": 0.35564034200001515,
+            "glb_bytes": 71964,
+            "volume_m3": 5.3475977257987857e-05,
+            "genus": 5.0,
+            "dimensions_m": [
+              0.10000000149011612,
+              0.05999999865889549,
+              0.009999999776482582
+            ]
+          },
+          {
+            "seconds": 0.39477256700001817,
+            "glb_bytes": 71964,
+            "volume_m3": 5.3475977257987857e-05,
+            "genus": 5.0,
+            "dimensions_m": [
+              0.10000000149011612,
+              0.05999999865889549,
+              0.009999999776482582
+            ]
+          },
+          {
+            "seconds": 0.35785026400003517,
+            "glb_bytes": 71964,
+            "volume_m3": 5.3475977257987857e-05,
+            "genus": 5.0,
+            "dimensions_m": [
+              0.10000000149011612,
+              0.05999999865889549,
+              0.009999999776482582
+            ]
+          }
+        ],
+        "warm_process": {
+          "wall_seconds": 3.941378329999907,
+          "sampled_peak_tree_rss_mib": 248.5625
+        },
+        "cold_median_seconds": 2.045554,
+        "cold_median_rss_mib": 239.492188,
+        "warm_median_seconds": 0.370934
+      }
+    },
+    "sleeve": {
+      "sculta": {
+        "cold_trials": [
+          {
+            "wall_seconds": 0.1997315820001404,
+            "sampled_peak_tree_rss_mib": 70.08984375,
+            "glb_bytes": 18568
+          },
+          {
+            "wall_seconds": 0.17334310000001096,
+            "sampled_peak_tree_rss_mib": 69.69921875,
+            "glb_bytes": 18568
+          },
+          {
+            "wall_seconds": 0.1906086740000319,
+            "sampled_peak_tree_rss_mib": 70.89453125,
+            "glb_bytes": 18568
+          },
+          {
+            "wall_seconds": 0.20851229000004423,
+            "sampled_peak_tree_rss_mib": 70.96875,
+            "glb_bytes": 18568
+          },
+          {
+            "wall_seconds": 0.22116406400004962,
+            "sampled_peak_tree_rss_mib": 69.65625,
+            "glb_bytes": 18568
+          }
+        ],
+        "warm_trials": [
+          {
+            "seconds": 0.017650181000000004,
+            "glb_bytes": 18568,
+            "volume_mm3": 705513477.4185048,
+            "genus": 1,
+            "dimensions_mm": [
+              1720,
+              1720,
+              720
+            ]
+          },
+          {
+            "seconds": 0.018441632,
+            "glb_bytes": 18568,
+            "volume_mm3": 705513477.4185048,
+            "genus": 1,
+            "dimensions_mm": [
+              1720,
+              1720,
+              720
+            ]
+          },
+          {
+            "seconds": 0.015907995999999997,
+            "glb_bytes": 18568,
+            "volume_mm3": 705513477.4185048,
+            "genus": 1,
+            "dimensions_mm": [
+              1720,
+              1720,
+              720
+            ]
+          },
+          {
+            "seconds": 0.014365580999999992,
+            "glb_bytes": 18568,
+            "volume_mm3": 705513477.4185048,
+            "genus": 1,
+            "dimensions_mm": [
+              1720,
+              1720,
+              720
+            ]
+          },
+          {
+            "seconds": 0.013676112999999986,
+            "glb_bytes": 18568,
+            "volume_mm3": 705513477.4185048,
+            "genus": 1,
+            "dimensions_mm": [
+              1720,
+              1720,
+              720
+            ]
+          }
+        ],
+        "warm_process": {
+          "wall_seconds": 0.22854995900001995,
+          "sampled_peak_tree_rss_mib": 69.90234375
+        },
+        "cold_median_seconds": 0.199732,
+        "cold_median_rss_mib": 70.089844,
+        "warm_median_seconds": 0.015908
+      },
+      "blender": {
+        "cold_trials": [
+          {
+            "wall_seconds": 1.8545155320000504,
+            "sampled_peak_tree_rss_mib": 232.34375,
+            "glb_bytes": 28916
+          },
+          {
+            "wall_seconds": 1.6512266460001683,
+            "sampled_peak_tree_rss_mib": 211.13671875,
+            "glb_bytes": 28916
+          },
+          {
+            "wall_seconds": 1.683105754999815,
+            "sampled_peak_tree_rss_mib": 237.453125,
+            "glb_bytes": 28916
+          },
+          {
+            "wall_seconds": 1.7032898590000514,
+            "sampled_peak_tree_rss_mib": 213.05859375,
+            "glb_bytes": 28916
+          },
+          {
+            "wall_seconds": 1.8258292680000068,
+            "sampled_peak_tree_rss_mib": 233.796875,
+            "glb_bytes": 28916
+          }
+        ],
+        "warm_trials": [
+          {
+            "seconds": 0.052000021999901946,
+            "glb_bytes": 28916,
+            "volume_m3": 0.7055136343325596,
+            "genus": 1.0,
+            "dimensions_m": [
+              1.7200000286102295,
+              1.7200000286102295,
+              0.7200000286102295
+            ]
+          },
+          {
+            "seconds": 0.05281761900005222,
+            "glb_bytes": 28916,
+            "volume_m3": 0.7055136343325596,
+            "genus": 1.0,
+            "dimensions_m": [
+              1.7200000286102295,
+              1.7200000286102295,
+              0.7200000286102295
+            ]
+          },
+          {
+            "seconds": 0.05121908399996755,
+            "glb_bytes": 28916,
+            "volume_m3": 0.7055136343325596,
+            "genus": 1.0,
+            "dimensions_m": [
+              1.7200000286102295,
+              1.7200000286102295,
+              0.7200000286102295
+            ]
+          },
+          {
+            "seconds": 0.05391141800009791,
+            "glb_bytes": 28916,
+            "volume_m3": 0.7055136343325596,
+            "genus": 1.0,
+            "dimensions_m": [
+              1.7200000286102295,
+              1.7200000286102295,
+              0.7200000286102295
+            ]
+          },
+          {
+            "seconds": 0.0529406979999294,
+            "glb_bytes": 28916,
+            "volume_m3": 0.7055136343325596,
+            "genus": 1.0,
+            "dimensions_m": [
+              1.7200000286102295,
+              1.7200000286102295,
+              0.7200000286102295
+            ]
+          }
+        ],
+        "warm_process": {
+          "wall_seconds": 1.9752413359999537,
+          "sampled_peak_tree_rss_mib": 227.40625
+        },
+        "cold_median_seconds": 1.70329,
+        "cold_median_rss_mib": 232.34375,
+        "warm_median_seconds": 0.052818
+      }
+    }
+  },
+  "limits": [
+    "Cold includes process startup and GLB disk write. Warm excludes first trial, uses a fresh Sculta session or cleared Blender scene. Memory is sampled whole process-tree RSS, not incremental allocator use. Timings apply only to these two fixtures; not video speed."
+  ]
+}

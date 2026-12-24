@@ -46,3 +46,45 @@ def cycles_preset(scene,quality='preview',denoise=False):
     scene.render.resolution_x=x;scene.render.resolution_y=y;scene.render.resolution_percentage=100
     scene.view_settings.view_transform='AgX';scene.view_settings.look='AgX - Medium High Contrast';scene.render.image_settings.file_format='PNG'
     scene.render.fps=24;return profiles[quality]
+
+
+def assembly_cinematic(scene,camera,cfg):
+    """Opt-in Cycles settings and native orbit, keeping old jobs unchanged."""
+    q=cfg['cinematic'];target=Vector(cfg['camera']['target'])
+    delta=Vector(cfg['camera']['position'])-target
+    radius=math.hypot(delta.x,delta.y);az=math.degrees(math.atan2(delta.y,delta.x))
+    if q['arc_degrees']:
+        orbit(camera,target,radius,delta.z,az,az+q['arc_degrees'],1,cfg['frames'])
+    scene.cycles.seed=q['seed'];scene.cycles.use_animated_seed=q['animated_seed']
+    scene.cycles.sample_clamp_indirect=q['indirect_clamp']
+    scene.cycles.caustics_reflective=False;scene.cycles.caustics_refractive=False
+    scene.cycles.adaptive_min_samples=min(16,cfg['samples'])
+    scene.render.use_motion_blur=q['motion_blur']>0
+    scene.render.motion_blur_shutter=q['motion_blur']
+    return {'arc_degrees':q['arc_degrees'],'seed':q['seed'],'animated_seed':q['animated_seed'],
+            'indirect_clamp':q['indirect_clamp'],'caustics':False,'motion_blur':q['motion_blur']}
+
+
+def native_shot_cameras(scene,shots):
+    """Create Blender cameras per planned shot, bound with native timeline markers."""
+    cameras={}
+    for shot in shots:
+        cd=bpy.data.cameras.new("Shot | "+shot["id"]);cd.type="PERSP";cd.lens=shot["lens_mm"];cd.sensor_width=36
+        cam=bpy.data.objects.new("Shot | "+shot["id"],cd);scene.collection.objects.link(cam)
+        p=Vector(shot["position"]);q=Vector(shot["end_position"]);target=Vector(shot["target"])
+        start,end=shot["start"],shot["end"]
+        if shot["move"]=="orbit":
+            a=p-target;b=q-target
+            az=math.degrees(math.atan2(a.y,a.x))
+            delta=math.degrees(math.atan2(a.x*b.y-a.y*b.x,a.x*b.x+a.y*b.y))
+            orbit(cam,target,math.hypot(a.x,a.y),a.z,az,az+delta,start,end)
+        else:
+            for frame in range(start,end+1):
+                u=(frame-start)/max(1,end-start);u=u*u*(3-2*u)
+                cam.location=p.lerp(q,u);aim(cam,target)
+                cam.keyframe_insert(data_path="location",frame=frame);cam.keyframe_insert(data_path="rotation_euler",frame=frame)
+            for fc in cam.animation_data.action.fcurves:
+                for k in fc.keyframe_points:k.interpolation="LINEAR"
+        marker=scene.timeline_markers.new(shot["id"],frame=start);marker.camera=cam;cameras[shot["id"]]=cam
+    scene.camera=cameras[shots[0]["id"]]
+    return cameras

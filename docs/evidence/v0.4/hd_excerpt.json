@@ -1,0 +1,54 @@
+{
+  "source_project": "projects/gearbox_directed_hybrid_preview.json",
+  "frames": [
+    44,
+    45,
+    46
+  ],
+  "resolution": [
+    1920,
+    1080
+  ],
+  "samples": 32,
+  "adaptive_threshold": 0.05,
+  "blender_threads": 8,
+  "denoiser": "external OIDN 2.3.3 LDR",
+  "render_frame_seconds": [
+    {
+      "frame": 44,
+      "seconds": 47.806
+    },
+    {
+      "frame": 45,
+      "seconds": 47.661
+    },
+    {
+      "frame": 46,
+      "seconds": 52.426
+    }
+  ],
+  "blender_wall_seconds": 149.716,
+  "ffprobe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "12/1",
+        "nb_read_frames": "3"
+      }
+    ],
+    "format": {
+      "duration": "0.250000"
+    }
+  },
+  "ffmpeg_full_decode": "pass",
+  "sha256": "63aa1ec45b91e21755866a798e0b1d7650b51a05684910779e245a369529d55a",
+  "limitations": [
+    "Only three consecutive native frames; production-length render and temporal/visual approval pending.",
+    "Render wall time excludes denoise and encode.",
+    "Low 32 sample setting with LDR denoiser; not final production quality."
+  ]
+}

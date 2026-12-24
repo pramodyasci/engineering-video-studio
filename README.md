@@ -1,5 +1,5 @@
-# Engineering Video Studio — v0.3.0
-A private, code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
+# Engineering Video Studio — v0.4.0
+A code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
 Requirements: Python 3.10+, Blender 4.3.2 (compatible versions may work), FFmpeg with libx264, ffprobe. On Windows set executable paths explicitly if tools are not in PATH.
@@ -51,6 +51,14 @@ python -m engineering_studio run projects/gearbox_assembly.json --output outputs
 ```
 The last command renders a three-second 960x540 sequence at 96 samples with optional external denoising; the full sequence has not been rendered. The optional build123d adapter provides CAD joint placement outside Blender. See [Assembly engine](docs/ASSEMBLY_ENGINE.md) for limitations and schema.
 
+## Cinematic rendering (v0.4)
+Native Cycles rendering, part-local machined-metal roughness, eased camera arc, adaptive sampling, fixed or animated seed, indirect clamping and two CPU denoising options. The official standalone OIDN 2.3.3 CPU runtime is tested. FFmpeg spatial NLMeans remains a no-extra-install fallback; no artificial frames or temporal averaging are used.
+
+Run bash scripts/setup_oidn_linux.sh on Linux x86-64 (reuses existing archive), install the optional denoise Python dependencies, then run projects/gearbox_cinematic_1080p.json with --oidn pointing to the official executable. Start with projects/gearbox_cinematic_preview.json for a cheaper preview. See [Cinematic rendering guide](docs/CINEMATIC_RENDERING.md) for full-resolution settings, validation and limitations.
+
+### Optional geometry and directed shots
+[Sculta 0.4.8](docs/SCULTA.md) is an optional, separately obtained geometry runtime; the original Blender asset catalog remains the default. A strict sleeve GLB round trip and matched flange/sleeve benchmarks passed. The project-local MIT [shot-director reference and native camera contract](docs/SHOT_DIRECTION.md) support explicit camera cuts, orbit, dolly and stationary-angle shots. The three-shot hybrid example is `projects/gearbox_directed_hybrid_preview.json`. See the [v0.4 evidence and quality gates](docs/V04_VALIDATION.md).
+
 ## Architecture
 | Module | Function |
 |---|---|
@@ -70,7 +78,7 @@ The last command renders a three-second 960x540 sequence at 96 samples with opti
 2. Materials: procedural PBR materials plus CC0 HDRI. Expanded material library planned.
 3. Mechanical animation: declarative assembly system, six motion modes, native drivers and local section views. Conservative overlap warnings, not certified tooth contact or exact mesh collision checks.
 4. Visual effects: analytical math and decorative tracer overlay implemented. Full CFD, liquid, smoke and fire bakes are not implemented/verified.
-5. Rendering: Cycles, lighting, camera, packed HDRI, optional CPU denoiser. Long 1080p/4K production benchmark remains.
+5. Rendering: Cycles, lighting, camera, packed HDRI, optional CPU denoiser. Production-length 1080p/4K benchmark remains.
 6. Integration: initial end-to-end CLI and machine checks verified. Full visual QA, production templates and automated CI remain planned.
 
 ## Scope

@@ -13,9 +13,13 @@ Applies to this repository and all future changes unless the project owner expli
 6. Record the decision in docs/REUSE_REGISTER.md (feature, candidate, decision, reason, source, validation). Mark untested references honestly.
 7. Integrate with the existing job schema, asset library and rendering workflow. Preserve backwards compatibility or document migrations; avoid parallel duplicate systems.
 8. Run relevant unit/integration tests, render representative native frames, visually inspect actual results, record uncertainty and known flaws. Do not equate geometry topology with physical accuracy or file checks with visual quality.
-9. Commit original changes and required attribution/metadata to the private Git repository; verify the remote commit. Keep third-party assets/large generated output separate where practical.
+9. Commit original changes and required attribution/metadata locally; publish to the GitHub repository only within the owner-approved scope and verify the remote commit. Keep third-party assets/large generated output separate where practical.
 
 ## Engineering and visuals
 - Distinguish conceptual visual geometry from manufacturer-specific CAD; use verified dimensions and actual solver data for quantitative claims. No fabricated engineering accuracy or collision certification.
 - Prefer deterministic native renders with realistic lighting, physically meaningful motion, temporal stability, clear cutaways and a clean camera. Use inexpensive previews before expensive production renders.
 - Do not prioritize scripts, narration, music or publication before the owner approves visual quality.
+
+## Shot direction (v0.4)
+- Before planning a multi-shot film, consult the pinned project-local [shot-director](third_party/cinematic-skills/skills/shot-director/SKILL.md) and [EVS shot contract](docs/SHOT_DIRECTION.md). Use native Blender timelines and geometry checks rather than a second video engine.
+- For optional geometry, see [the pinned Sculta runtime instructions](docs/SCULTA.md); preserve the original asset generator fallback and do not incorporate external executable code into the MIT distribution.

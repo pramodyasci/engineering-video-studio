@@ -16,7 +16,7 @@ def validate(c):
         if isinstance(c[k],bool) or not isinstance(c[k],(int,float)) or not math.isfinite(c[k]):raise ValueError('Invalid '+k)
     if not 0<c['adaptive_threshold']<=1 or abs(c['rotation_turns'])>100:raise ValueError('Invalid motion/sampling')
     if c['lighting'] not in ('studio','dramatic','technical'):raise ValueError('Invalid studio')
-    if c['denoise'] not in ('off','external_optional','native'):raise ValueError('Invalid denoise')
+    if c['denoise'] not in ('off','external_optional','native','nlmeans','oidn'):raise ValueError('Invalid denoise')
     if any(type(c[k]) is not bool for k in ['explode','show_tracers']):raise ValueError('Expected boolean')
     a=c['camera_orbit']
     if not isinstance(a,list) or len(a)!=2 or not all(type(x) in (int,float) and math.isfinite(x) and -85<=x<=-25 for x in a):raise ValueError('Invalid camera azimuth')

@@ -1,7 +1,7 @@
 # Optional upstream integration plan
 
-Date: 2026-12-24. Status: accepted candidates, installation and proof of concept pending.
-Follow AGENTS.md. No upstream source, binaries, media or model weights are bundled. Preserve the existing pipeline as the default; don't rebuild or replace functioning modules unnecessarily.
+Date: 2026-12-24. Status: historical evaluation plan; the initial implementations have now been verified. See the checkpoint at the end and [v0.4 evidence](V04_VALIDATION.md).
+Follow AGENTS.md. No upstream executable binaries, media or model weights are bundled; only the pinned MIT shot-director reference is included. Preserve the existing pipeline as the default; don't rebuild or replace functioning modules unnecessarily.
 
 ## Baseline
 The local v0.4 implementation builds on v0.3, uses Blender 4.3.2, the existing 50 parametric assets, build123d optional joints, native gear drivers and Exact Boolean, native Cycles with studio lighting and optional OIDN/NLMeans. A fresh run of `python -m unittest discover -s tests -v` passed all 22 tests. Previous QA reports document a 24-frame 480x270 preview at 12 FPS and a two-frame standalone OIDN smoke. A 1920x1080 still exists; its denoised image was inspected on this date. It is a clean studio-style illustrative gear assembly, not a certified CAD model, and its simplified tooth geometry and highlights still need production review. The existing AABB overlap warning (input gear vs output shaft) requires engineering review. No production-length HD/4K video has been validated.
@@ -38,3 +38,6 @@ Still-to-film is a secondary, optional route. Test only for non-technical scenic
 
 ## Access and verification status
 Git access to the project origin and both upstream repositories failed with an SSL certificate validation error on this date. Neither candidate was found installed or already downloaded in the workspace. Their public documentation was inspected but no source was cloned, executable installed, skill installed, or upstream benchmark reproduced. Never disable certificate verification to work around this error. Reattempt only when trusted access is available.
+
+## Updated checkpoint — 2026-12-24
+Trusted GitHub connector reads resolved the earlier access blocker without disabling SSL verification. Sculta 0.4.8 and the shot-director reference were obtained from pinned revisions, with Git blob hashes checked. The runtime is separate in ignored tools/, with its license. Both selected integration proofs ran successfully; see [Sculta](SCULTA.md), [native shot direction](SHOT_DIRECTION.md), and [measured validation](V04_VALIDATION.md). Still-to-film was reviewed but not installed. The existing native engine remains the default. Owner visual approval and full production-length renders are outstanding.

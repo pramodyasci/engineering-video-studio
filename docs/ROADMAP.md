@@ -12,8 +12,12 @@
 - Permanent reuse-first guideline and tested native Blender assembly, gear drivers and section views.
 - Optional build123d native joint adapter; full CAD import and constraint solving remain pending.
 - Original nominal gearbox with staged separation; overlap warnings require engineering review.
-## v0.4 — production quality
-- Benchmark 30s at 1080p, compare native denoise and CPU fallback.
+## v0.4 — cinematic rendering and hybrid geometry (initial implementation verified)
+- Native Cycles controls, eased native camera arc and part-local metallic roughness.
+- Tested standalone OIDN 2.3.3 CPU and FFmpeg spatial NLMeans, preview and 1080p/4K job profiles.
+- Optional pinned Sculta GLB sleeve import, native three-shot camera direction, and a verified four-second hybrid preview.
+- Production-length 30s 1080p render, 4K test, and owner visual approval still pending.
+## v0.5 — production templates and quality gates
 - Render budget and per-shot adaptive sample plan, temporal artifact review.
 - Compositing/cutaway overlays, labels, typography, scientific legend.
 - Add CI unit tests and headless integration tests on suitable runners.
@@ -23,10 +27,17 @@
 - Only claim verified capabilities; mark speculative physics as illustrative.
 - Produce a 30-second engineering showcase after meeting quality gates.
 
-## v0.4 integration checkpoint — Sculta and Cinematic Skills (2026-12-24)
+## v0.4 integration checkpoint — Sculta and Cinematic Skills (2026-12-24; initial plan superseded below)
 - Accepted as optional reuse-first candidates; see [Integration plan](OPTIONAL_INTEGRATIONS.md).
 - Sculta (formerly Forma): evaluate as a supplementary geometry producer, not a replacement for Blender/CAD.
 - Cinematic Skills: prioritize shot-director guidance for native Blender; evaluate still-to-film separately for non-technical background plates and transitions.
 - Close the existing gearbox overlap review, then execute geometry round-trip and cinematic shot proof-of-concept gates before integrating code.
 - Current evidence: local v0.4 implementation has 22 passing tests, a verified 24-frame 480x270 preview and a standalone 1080p review frame. Full production-length HD/4K renders and advanced physical effects remain unverified.
 - Upstream install and live remote verification are blocked by certificate validation failures in this environment; no integration or benchmark claim.
+
+## v0.4 implementation checkpoint — 2026-12-24
+- **Verified:** Sculta WASM 0.4.8 installed as an isolated local runtime, pinned Git blob and version checks, strict flange and sleeve topology, matched 5+5 trial geometry comparisons, sleeve GLB import into Blender with verified scale/axes, original material/section/motion workflow.
+- **Verified:** project-local MIT shot-director guidance pinned, front matter validated, explicit native camera cuts and paths with required-subject framing checks.
+- **Verified:** 28 passing unit tests (including actual optional runtime and Blender-related regressions); four-second 48-frame hybrid preview at 480×270/12 FPS with OIDN and full video decode; 336 component transform checks, prior AABB candidate proven disjoint on sampled frames by XY bounding disks. Three consecutive 1080p frames also rendered and decoded at 32 samples (0.25 s).
+- **Deferred:** still-to-film, full CAD assembly constraints, physically accurate contact/fluid/thermal effects, true HDR guide-pass denoising, full production 1080p/4K, and owner visual approval. No claim of 85× global video speed.
+- **Next milestone:** finish the v0.4 production/visual gate before labeling v0.5 production-template work complete. See [actual v0.4 evidence](V04_VALIDATION.md).
