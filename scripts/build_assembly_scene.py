@@ -84,6 +84,8 @@ if 'cinematic' in cfg:
     cinema['finished_materials']=[m.name for m in bpy.data.materials if cfg['cinematic']['machined_finish'] and machined_finish(m)]
 shot_cameras=native_shot_cameras(s,cfg['shots']) if 'shots' in cfg else {}
 shot_margins={k:1. for k in shot_cameras}
+from engineering_studio.production import HEADER_FRACTION
+header_gap=1.
 # Check evaluated native motion channels and world-space conservative AABBs at every rendered frame.
 allowed={tuple(sorted(p)) for p in cfg['allow_overlap']};warnings={};clearance_proofs={};checks=0;maxerr=0.;margin=1.;gear_errors={k:0. for k in gears}
 for f in range(1,cfg['frames']+1):
@@ -107,6 +109,7 @@ for f in range(1,cfg['frames']+1):
                     q=world_to_camera_view(s,active_cam,pt)
                     if q.z<=0:raise ValueError('Framing target behind camera')
                     frame_margin=min(frame_margin,q.x,1-q.x,q.y,1-q.y)
+                    if 'production' in cfg:header_gap=min(header_gap,1-HEADER_FRACTION-q.y)
         aabbs[k]=([min(v[i] for v in pts) for i in range(3)],[max(v[i] for v in pts) for i in range(3)])
     margin=min(margin,frame_margin)
     if shot:shot_margins[shot['id']]=min(shot_margins[shot['id']],frame_margin)
@@ -139,6 +142,7 @@ for f in range(1,cfg['frames']+1):
                 proof['frames']+=1;proof['minimum_xy_disk_gap']=min(proof['minimum_xy_disk_gap'],gap)
             else:warnings.setdefault(key,[]).append(f)
 if maxerr>1e-4:raise RuntimeError('Native motion validation failed: '+str(maxerr))
+if 'production' in cfg and header_gap<.008:raise RuntimeError('Required subject overlaps annotation header: '+str(header_gap))
 if margin<.015:raise RuntimeError('Camera framing below margin: '+str(margin)+' shot margins='+str(shot_margins))
 s.frame_set(1);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/'scene.blend'),compress=True)
-(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'cinematic':cinema,'shot_margins':shot_margins,'geometry_backend_checks':backend_checks,'proven_disjoint_aabb_candidates':clearance_proofs,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))
+(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'cinematic':cinema,'shot_margins':shot_margins,'annotation_header_gap':header_gap if 'production' in cfg else None,'geometry_backend_checks':backend_checks,'proven_disjoint_aabb_candidates':clearance_proofs,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))

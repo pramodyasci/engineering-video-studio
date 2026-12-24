@@ -56,3 +56,15 @@ Source(s) inspected: upstream README, skill documentation and cinematic-skills N
 | AABB false positives | Existing evaluated Blender instance meshes and mathematical bounding disks | For evaluated mesh-instance candidates, show positive enclosing-disk distance on evaluated frames; keep any unresolved candidates visible. Not a general mesh intersection solver. |
 | 2.5D still-to-film | Upstream guidance, no runtime | Deferred; depth inference is not engineering CAD, and extra model/runtime costs are not warranted for this scene. |
 Measured benchmark and render details are in [V04_VALIDATION.md](V04_VALIDATION.md). No previous resource pack downloaded again.
+
+## v0.5 — production templates and automated quality control
+| Capability | Existing candidate | Decision / verification |
+|---|---|---|
+| Reusable templates | EVS 50-asset catalog, schema-2 assembly, v0.4 shot-director and gearbox project | Reuse the tested original assembly and Blender native mechanisms. Add declarative screw and rotor/stator placement, shot planning and profile factory; no new geometry engine. |
+| Render planning | Measured v0.4 CPU timing, native Cycles adaptive sampling and existing worker | Transparent estimated shot budgets and actual per-shot settings/time receipts; no new renderer/scheduler. CPU and sample scaling approximate. |
+| Overlay / section legend | Blender Exact Boolean section material + installed FFmpeg drawtext/drawbox and DejaVu fonts | Reuse native section faces; safe-zone projected bounds checks and screen-space labels in encoder; no new compositing engine or third-party assets. |
+| Image quality screening | Installed FFmpeg blackframe, signalstats and metadata + existing PNG/MP4 QA | Native luma/black metrics and minimal shot-aware threshold logic. Human review still required, not an AI proof of photorealism/flicker. |
+| Versioned render cache | Existing job fingerprint, atomic worker, CRC and resume | Extend to binary/font hashes, scene/validation receipts and per-frame PNG/settings digests. No duplicate asset store or untested distributed/physics bake manager. |
+| CI | Python unittest, GitHub Actions with FFmpeg, existing headless Blender | Define workflow; local tests run, remote workflow still unverified. Isolated owner-provisioned manual runner only for native smoke. |
+
+No extra upstream repository downloads or commercial assets. Native tools verified locally: Blender 4.3.2, FFmpeg 7.1.6 with blackframe/signalstats/metadata/drawtext/drawbox, DejaVu Sans and Mono via fontconfig; optional v0.4 OIDN and Sculta retained. See [production guide](PRODUCTION_TEMPLATES.md) and [validation evidence](V05_VALIDATION.md).

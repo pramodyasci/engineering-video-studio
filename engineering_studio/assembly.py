@@ -44,7 +44,7 @@ def order_nodes(nodes):
     for n in nodes:visit(n['id'])
     return ordered
 def validate_assembly(c,check_mesh=True):
-    keys(c,{'schema_version','name','scene','frames','fps','width','height','samples','adaptive_threshold','lighting','denoise','motion_end','components','camera','allow_overlap'},{'cinematic','shots'})
+    keys(c,{'schema_version','name','scene','frames','fps','width','height','samples','adaptive_threshold','lighting','denoise','motion_end','components','camera','allow_overlap'},{'cinematic','shots','production'})
     if c['schema_version']!=2 or c['scene']!='assembly':raise ValueError('Expected assembly schema 2')
     # Reuse existing render-setting validation contract.
     from .config import validate
@@ -93,6 +93,9 @@ def validate_assembly(c,check_mesh=True):
         from .shots import validate_shots
         if 'cinematic' not in c or c['cinematic']['arc_degrees']!=0:raise ValueError('Shots require cinematic with zero legacy arc')
         validate_shots(c['shots'],c['frames'],ids)
+    if 'production' in c:
+        from .production import validate_production
+        validate_production(c)
     order_nodes(nodes);by={n['id']:n for n in nodes}
     for n in nodes:
         m=n['motion']

@@ -1,0 +1,180 @@
+{
+  "status": "pass",
+  "video": {
+    "codec_name": "h264",
+    "width": 480,
+    "height": 270,
+    "r_frame_rate": "6/1",
+    "duration": "2.000000",
+    "nb_read_frames": "12"
+  },
+  "native_frames": 12,
+  "selected_frames": "raw_frames",
+  "denoise_method": "none",
+  "elapsed_seconds_this_run": 40.53,
+  "sha256": "88f39abc9012d5441d2b41d72e1b955d4c5543b4b5af28fa63131fa5235db69b",
+  "scene_checks": {
+    "status": "passed_native_motion_and_framing",
+    "evaluated_transforms": 48,
+    "max_channel_error": 2.3285890371482765e-07,
+    "minimum_camera_margin": 0.19028472900390625,
+    "cinematic": {
+      "arc_degrees": 0,
+      "seed": 17,
+      "animated_seed": false,
+      "indirect_clamp": 4,
+      "caustics": false,
+      "motion_blur": 0,
+      "finished_materials": [
+        "EVS steel"
+      ]
+    },
+    "shot_margins": {
+      "establish": 0.2480877786874771,
+      "rotor_detail": 0.19028472900390625,
+      "separate": 0.2144918590784073
+    },
+    "annotation_header_gap": 0.10313986301422118,
+    "geometry_backend_checks": {},
+    "proven_disjoint_aabb_candidates": {},
+    "gear_relations": {},
+    "gear_max_errors": {},
+    "sections": {
+      "casing": {
+        "retained_meshes": 1,
+        "removed_meshes": 0,
+        "solver": "Blender Exact"
+      }
+    },
+    "unapproved_aabb_overlap_candidates": {},
+    "limitations": "Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+  },
+  "limitations": [
+    "Not certified CAD, CFD or collision simulation.",
+    "File verification is not visual quality certification."
+  ],
+  "production": {
+    "status": "review_required",
+    "black_frames": [],
+    "review_flags": [],
+    "shots": [
+      {
+        "shot": "establish",
+        "frames": [
+          1,
+          4
+        ],
+        "mean_luma": 90.776,
+        "mean_adjacent_luma_difference": 3.038,
+        "near_static_runs": []
+      },
+      {
+        "shot": "rotor_detail",
+        "frames": [
+          5,
+          8
+        ],
+        "mean_luma": 91.485,
+        "mean_adjacent_luma_difference": 3.486,
+        "near_static_runs": []
+      },
+      {
+        "shot": "separate",
+        "frames": [
+          9,
+          12
+        ],
+        "mean_luma": 88.068,
+        "mean_adjacent_luma_difference": 2.48,
+        "near_static_runs": []
+      }
+    ],
+    "limits": "Downscaled luma heuristics: >=98% dark pixels is a hard failure; near-static frames and large mean luma changes are review flags, not proof of freeze/flicker. Motion/noise/cuts affect these metrics.",
+    "manual_review": {
+      "engineering geometry and motion": "pending",
+      "readable required subjects and labels": "pending",
+      "material realism and highlights": "pending",
+      "temporal shimmer and continuity": "pending",
+      "cut timing and composition": "pending",
+      "physics assumptions and source attribution": "pending"
+    },
+    "budget": {
+      "basis": {
+        "seconds_per_frame": 49.3,
+        "width": 1920,
+        "height": 1080,
+        "samples": 32,
+        "threads": 8,
+        "source": "docs/evidence/v0.4/hd_excerpt.json"
+      },
+      "shots": [
+        {
+          "id": "establish",
+          "start": 1,
+          "end": 4,
+          "samples": 6,
+          "adaptive_threshold": 0.08,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        },
+        {
+          "id": "rotor_detail",
+          "start": 5,
+          "end": 8,
+          "samples": 8,
+          "adaptive_threshold": 0.07,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        },
+        {
+          "id": "separate",
+          "start": 9,
+          "end": 12,
+          "samples": 10,
+          "adaptive_threshold": 0.06,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        }
+      ],
+      "estimated_render_seconds": 18.0,
+      "limitations": "Illustrative scaling of prior 3-frame CPU measurement, not a deadline; scene, CPU, adaptive sampling and I/O change cost. Excludes scene build, denoise and encode."
+    },
+    "measured_shots": [
+      {
+        "id": "establish",
+        "start": 1,
+        "end": 4,
+        "samples": 6,
+        "adaptive_threshold": 0.08,
+        "native_frames": 4,
+        "render_seconds": 10.253,
+        "mean_seconds": 2.563
+      },
+      {
+        "id": "rotor_detail",
+        "start": 5,
+        "end": 8,
+        "samples": 8,
+        "adaptive_threshold": 0.07,
+        "native_frames": 4,
+        "render_seconds": 12.21,
+        "mean_seconds": 3.053
+      },
+      {
+        "id": "separate",
+        "start": 9,
+        "end": 12,
+        "samples": 10,
+        "adaptive_threshold": 0.06,
+        "native_frames": 4,
+        "render_seconds": 13.204,
+        "mean_seconds": 3.301
+      }
+    ],
+    "fingerprint": "737e567d24dbc1623349ebe98cbd913ef1373b38f6527d9bcd07cc9e0f5050c2",
+    "cached_frames": 0,
+    "approval": "pending",
+    "video_sha256": "88f39abc9012d5441d2b41d72e1b955d4c5543b4b5af28fa63131fa5235db69b",
+    "video_file_verified": true
+  }
+}

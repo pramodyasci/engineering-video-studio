@@ -17,11 +17,12 @@
 - Tested standalone OIDN 2.3.3 CPU and FFmpeg spatial NLMeans, preview and 1080p/4K job profiles.
 - Optional pinned Sculta GLB sleeve import, native three-shot camera direction, and a verified four-second hybrid preview.
 - Production-length 30s 1080p render, 4K test, and owner visual approval still pending.
-## v0.5 — production templates and quality gates
-- Render budget and per-shot adaptive sample plan, temporal artifact review.
-- Compositing/cutaway overlays, labels, typography, scientific legend.
-- Add CI unit tests and headless integration tests on suitable runners.
-- Develop asset reuse, scene versioning and cache/bake management.
+## v0.5 — production templates and quality gates (initial implementation verified)
+- Three reusable engineering templates (gear train, screw travel, conceptual rotor/stator), four render profiles, native per-shot adaptive sample settings, estimated and actual render budgets with opt-in native-worker deadline.
+- Native cutaway and safe-header explanatory labels/legend; FFmpeg black-frame/luma review checks and final native video QA. Human visual/engineering review remains required.
+- Scene, validation and per-frame version/byte receipts; successful one-frame repair and full-cache resume. Full physics bake/distributed cache remains future work.
+- 33 passing local unit tests; three native 2s smoke clips plus one 3s Sculta/OIDN preview (72 native frames, 420 sampled transform checks). CI workflow defined, not remotely executed.
+- See [v0.5 evidence](V05_VALIDATION.md). Full 30-second production 1080p and 4K tests from v0.4 still pending.
 ## v1.0 — gated production
 - Manual visual review with a quality rubric: clarity, shape accuracy, stable details, temporal noise, motion, lighting, physics assumptions, color and output consistency.
 - Only claim verified capabilities; mark speculative physics as illustrative.
@@ -41,3 +42,6 @@
 - **Verified:** 28 passing unit tests (including actual optional runtime and Blender-related regressions); four-second 48-frame hybrid preview at 480×270/12 FPS with OIDN and full video decode; 336 component transform checks, prior AABB candidate proven disjoint on sampled frames by XY bounding disks. Three consecutive 1080p frames also rendered and decoded at 32 samples (0.25 s).
 - **Deferred:** still-to-film, full CAD assembly constraints, physically accurate contact/fluid/thermal effects, true HDR guide-pass denoising, full production 1080p/4K, and owner visual approval. No claim of 85× global video speed.
 - **Next milestone:** finish the v0.4 production/visual gate before labeling v0.5 production-template work complete. See [actual v0.4 evidence](V04_VALIDATION.md).
+
+## v0.5 checkpoint — 2026-12-24
+Production workflow verified locally. Use the existing templates/quality gate as the basis for later work. Proposed next development theme: visual fidelity and engineering effects (v0.6), after owner review; evaluate physically meaningful flow/thermal/cutaway visualization and better HDR guide-pass denoising using already available upstream candidates before adding code. Do not imply a complete production-ready video studio or certified model.

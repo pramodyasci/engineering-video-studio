@@ -1,0 +1,33 @@
+name: Engineering Studio Quality
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: python -m pip install '.[denoise]'
+      - run: python -m unittest discover -s tests -v
+  blender-smoke:
+    # Never run untrusted public PRs on a self-hosted workstation.
+    # Owner must provision an isolated compatible runner and request a manual run.
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, evs-blender-4-3]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: blender --version | grep 'Blender 4.3.2'
+      - run: python -m unittest discover -s tests -v
+      - run: |
+          D="$(mktemp -d)"
+          python -m engineering_studio templates create gear_train --profile smoke --output "$D/gear.json"
+          python -m engineering_studio run "$D/gear.json" --output "$D/render" --threads 4 --render-timeout-seconds 600
+          python -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['status']=='pass' and d['production']['video_file_verified']" "$D/render/qa_report.json"

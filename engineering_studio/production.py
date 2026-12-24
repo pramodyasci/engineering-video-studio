@@ -1,0 +1,113 @@
+"""Optional production-layer contract. Native Cycles, FFmpeg and existing asset QA do the work."""
+from __future__ import annotations
+import hashlib
+import json
+import math
+import re
+from pathlib import Path
+
+# Prior v0.4 CPU excerpt: 3 native 1080p frames at 32 samples, mean 49.30 s.
+REFERENCE = {"seconds_per_frame": 49.30, "width": 1920, "height": 1080, "samples": 32,
+             "threads": 8, "source": "docs/evidence/v0.4/hd_excerpt.json"}
+HEADER_FRACTION = .14
+SAFE_LABEL = re.compile(r"^[A-Za-z0-9 .,/()+%=-]+$")
+REVIEW_CRITERIA = ["engineering geometry and motion", "readable required subjects and labels",
+                   "material realism and highlights", "temporal shimmer and continuity",
+                   "cut timing and composition", "physics assumptions and source attribution"]
+
+def validate_production(cfg):
+    p = cfg["production"]
+    if not isinstance(p, dict) or set(p) != {"template_id","profile","shots"}:
+        raise ValueError("Invalid production settings")
+    if not isinstance(p["template_id"], str) or not re.fullmatch(r"[a-z0-9_]{1,50}", p["template_id"]):
+        raise ValueError("Invalid production template id")
+    if p["profile"] not in ("smoke","preview","1080p","4k","custom"):
+        raise ValueError("Invalid production profile")
+    if not cfg.get("shots") or cfg["width"] < 384 or cfg["height"] < 216 or cfg["width"]*9 != cfg["height"]*16:
+        raise ValueError("Production templates require explicit shots and at least 384x216 16:9")
+    settings = p["shots"]
+    if not isinstance(settings, dict) or set(settings) != {s["id"] for s in cfg["shots"]}:
+        raise ValueError("Production settings must cover exactly the native shots")
+    for k, s in settings.items():
+        if not isinstance(s, dict) or set(s)!={"samples","adaptive_threshold","title","detail","motion_expected"}:
+            raise ValueError("Invalid production shot "+k)
+        if type(s["samples"]) is not int or not 1 <= s["samples"] <= 8192:
+            raise ValueError("Invalid shot samples")
+        t=s["adaptive_threshold"]
+        if type(t) not in (int,float) or not math.isfinite(t) or not 0<t<=1:
+            raise ValueError("Invalid shot adaptive threshold")
+        if type(s["motion_expected"]) is not bool:
+            raise ValueError("Expected motion flag must be boolean")
+        # A bounded, safe string subset also prevents FFmpeg expression/filter injection.
+        for field, limit in (("title",30),("detail",60)):
+            value=s[field]
+            if not isinstance(value,str) or not 1<=len(value)<=limit or not SAFE_LABEL.fullmatch(value) or not value.strip():
+                raise ValueError("Invalid or overlong production label "+field)
+    if cfg["samples"] != max(s["samples"] for s in settings.values()):
+        raise ValueError("Base sample count must equal highest per-shot sample ceiling")
+    return p
+
+def render_plan(cfg):
+    plan=[]
+    for shot in cfg["shots"]:
+        s=cfg["production"]["shots"][shot["id"]]
+        plan.append({"id":shot["id"],"start":shot["start"],"end":shot["end"],
+                     "samples":s["samples"],"adaptive_threshold":s["adaptive_threshold"]})
+    return plan
+
+def estimate_budget(cfg):
+    shots=[]
+    for row in render_plan(cfg):
+        n=row["end"]-row["start"]+1
+        cost=max(1.5, REFERENCE["seconds_per_frame"]*(cfg["width"]*cfg["height"]/(1920*1080))*row["samples"]/REFERENCE["samples"])
+        shots.append({**row,"frames":n,"estimated_seconds":round(n*cost,2)})
+    return {"basis":REFERENCE,"shots":shots,"estimated_render_seconds":round(sum(s["estimated_seconds"] for s in shots),2),
+            "limitations":"Illustrative scaling of prior 3-frame CPU measurement, not a deadline; scene, CPU, adaptive sampling and I/O change cost. Excludes scene build, denoise and encode."}
+
+def sha_file(path):
+    h=hashlib.sha256()
+    with open(path,"rb") as f:
+        for b in iter(lambda:f.read(1024*1024),b""):h.update(b)
+    return h.hexdigest()
+
+def atomic_json(path,value):
+    path=Path(path);tmp=path.with_suffix(path.suffix+".tmp")
+    tmp.write_text(json.dumps(value,indent=2)+"\n",encoding="utf-8");tmp.replace(path)
+
+def settings_for_frame(plan,frame):
+    return next(r for r in plan if r["start"]<=frame<=r["end"])
+
+def frame_receipt_valid(folder,cfg,frame,plan,fp):
+    from .qa import png_valid
+    image=Path(folder)/f"frame_{frame:06d}.png"
+    try:
+        receipt=json.loads(image.with_suffix(".json").read_text())
+        row=settings_for_frame(plan,frame)
+        return (receipt["fingerprint"]==fp and receipt["frame"]==frame and receipt["shot"]==row["id"]
+                and receipt["samples"]==row["samples"] and receipt["adaptive_threshold"]==row["adaptive_threshold"]
+                and math.isclose(receipt["actual_adaptive_threshold"],row["adaptive_threshold"],rel_tol=1e-6)
+                and type(receipt["seconds"]) in (int,float) and math.isfinite(receipt["seconds"]) and receipt["seconds"]>=0
+                and png_valid(image,cfg["width"],cfg["height"]) and receipt["sha256"]==sha_file(image))
+    except (OSError,ValueError,KeyError,TypeError):return False
+
+def production_missing(folder,cfg,plan,fp):
+    return [i for i in range(1,cfg["frames"]+1) if not frame_receipt_valid(folder,cfg,i,plan,fp)]
+
+def measured_shot_times(folder,plan):
+    output=[]
+    for row in plan:
+        times=[json.loads((Path(folder)/f"frame_{f:06d}.json").read_text())["seconds"] for f in range(row["start"],row["end"]+1)]
+        output.append({**row,"native_frames":len(times),"render_seconds":round(sum(times),3),"mean_seconds":round(sum(times)/len(times),3)})
+    return output
+
+def overlay_filter(cfg):
+    """Native FFmpeg drawbox/drawtext. Fixed safe header; only allowed label characters."""
+    w,h=cfg["width"],cfg["height"]
+    # The title and explanatory detail use consistent scale, not a watermark.
+    filter_parts=[f"drawbox=x=0:y=0:w=iw:h={math.ceil(h*HEADER_FRACTION)}:color=0x111a24@0.94:t=fill"]
+    for shot in cfg["shots"]:
+        s=cfg["production"]["shots"][shot["id"]]
+        enable=f"between(n,{shot['start']-1},{shot['end']-1})"
+        for text,y,sz,color,font in [(s["title"],.012,.052,"white","DejaVu Sans"),(s["detail"],.075,.038,"0xc9d9e7","DejaVu Sans Mono")]:
+            filter_parts.append(f"drawtext=font='{font}':text='{text}':expansion=none:fontcolor={color}:fontsize={max(9,round(h*sz))}:x={round(.035*w)}:y={round(h*y)}:enable='{enable}'")
+    return ",".join(filter_parts)

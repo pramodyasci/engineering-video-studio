@@ -23,3 +23,6 @@ Applies to this repository and all future changes unless the project owner expli
 ## Shot direction (v0.4)
 - Before planning a multi-shot film, consult the pinned project-local [shot-director](third_party/cinematic-skills/skills/shot-director/SKILL.md) and [EVS shot contract](docs/SHOT_DIRECTION.md). Use native Blender timelines and geometry checks rather than a second video engine.
 - For optional geometry, see [the pinned Sculta runtime instructions](docs/SCULTA.md); preserve the original asset generator fallback and do not incorporate external executable code into the MIT distribution.
+
+## Production gate (v0.5)
+- Use the existing [production template factory and quality workflow](docs/PRODUCTION_TEMPLATES.md) before adding a new production subsystem. Prefer smoke / preview plans; budget high-resolution renders explicitly, and use native frame receipts, scene/config/tool fingerprints and scoped FFmpeg QA. Label illustrative models, do not bypass hard gates, and do not call automated file checks owner approval. Review source geometry, visibility, temporal stability and real GPU/CPU cost before publishing films.

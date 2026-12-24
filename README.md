@@ -1,4 +1,4 @@
-# Engineering Video Studio — v0.4.0
+# Engineering Video Studio — v0.5.0
 A code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
@@ -59,6 +59,16 @@ Run bash scripts/setup_oidn_linux.sh on Linux x86-64 (reuses existing archive), 
 ### Optional geometry and directed shots
 [Sculta 0.4.8](docs/SCULTA.md) is an optional, separately obtained geometry runtime; the original Blender asset catalog remains the default. A strict sleeve GLB round trip and matched flange/sleeve benchmarks passed. The project-local MIT [shot-director reference and native camera contract](docs/SHOT_DIRECTION.md) support explicit camera cuts, orbit, dolly and stationary-angle shots. The three-shot hybrid example is `projects/gearbox_directed_hybrid_preview.json`. See the [v0.4 evidence and quality gates](docs/V04_VALIDATION.md).
 
+## Production templates and automated quality control (v0.5)
+Three reusable original engineering templates: gear train and bearing cutaway, ideal screw travel, and conceptual rotor/stator stage. Generate schema-2 jobs, choose smoke/preview/1080p/4K profiles, estimate per-shot native rendering cost and run the existing renderer with frame receipts, safe labels, and FFmpeg image QA.
+
+    python -m engineering_studio templates list
+    python -m engineering_studio templates create gear_train --profile smoke --output outputs/job.json
+    python -m engineering_studio plan outputs/job.json
+    python -m engineering_studio run outputs/job.json --output outputs/template_render --max-estimated-seconds 120 --render-timeout-seconds 180
+
+See [Production templates and quality gates](docs/PRODUCTION_TEMPLATES.md) and [v0.5 evidence](docs/V05_VALIDATION.md). Machine checks do not substitute for owner visual/engineering review; the 30-second 1080p and 4K quality gates remain.
+
 ## Architecture
 | Module | Function |
 |---|---|
@@ -70,6 +80,9 @@ Run bash scripts/setup_oidn_linux.sh on Linux x86-64 (reuses existing archive), 
 | scripts/build_scene.py | Original impeller model, rigid rotor animation, staged cover lift, optional decorative tracer overlay |
 | scripts/render_frames.py | Render individual native PNG frames, atomically write each |
 | engineering_studio/cli.py | Validate config, build, resume render, optional denoise, encode and verify |
+| engineering_studio/templates.py | Reusable original shot/job factory |
+| engineering_studio/production.py | Per-shot budgets, receipt cache, annotation contract |
+| engineering_studio/quality.py | FFmpeg shot-aware luma/black-frame screening |
 | engineering_studio/qa.py | PNG CRC/dimensions, MP4 dimensions/FPS/frame count and full decode |
 | tests/test_core.py | Unit tests for math, config and file integrity |
 
