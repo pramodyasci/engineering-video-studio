@@ -9,8 +9,10 @@ COUNT_KINDS=set("spur helical helical_left herringbone bevel internal rack worm 
 class Asset:
     id:str; category:str; kind:str; label:str; diameter:float; length:float; count:int; material:str
     note:str='Conceptual visualization; not a certified CAD or manufacturing design.'
+    @property
+    def throat_ratio(self):return 1.0
     def metadata(self):
-        d=asdict(self);d.update(units='scene units',axis=[0,0,1],pivot=[0,0,0],license='MIT',parameters=['diameter','length']+(['count'] if self.kind in COUNT_KINDS else []))
+        d=asdict(self);d.update(units='scene units',axis=[0,0,1],pivot=[0,0,0],license='MIT',parameters=['diameter','length']+(['count'] if self.kind in COUNT_KINDS else [])+(['throat_ratio'] if self.kind=='pipe' else []))
         return d
 
 def _spec(cat,rows):
@@ -174,7 +176,17 @@ def build(asset_id,**params):
             p=[cy('Flywheel rim',r,l,bore=r*.76),cy('Hub',r*.26,l*1.1,bore=r*.12)]
             p.extend([rotate_z(translate(box('Spoke %02d'%i,(r*.61,r*.13,l*.7),m),(r*.48,0,0)),tau*i/n) for i in range(n)])
     elif a.category=='hydraulic':
-        if k=='pipe':p=[cy('Pipe wall',r,l,bore=r*.76)]
+        if k=='pipe':
+            ratio=params.get('throat_ratio',1.)
+            if type(ratio) not in (int,float) or not isfinite(ratio) or not .4<=ratio<=1:raise ValueError('Invalid throat_ratio')
+            if ratio==1:p=[cy('Pipe wall',r,l,bore=r*.76)]
+            else:
+                from .effects_math import radius
+                wide=r*.76;wall=r-wide
+                inner=[(radius(l*i/64,l,wide,wide*ratio),l*i/64-l/2) for i in range(65)]
+                # Reuse closed profile lathe; consistent wall thickness. Existing straight-pipe stays default.
+                outer=[(ri+wall,z) for ri,z in inner]
+                p=[rotate_z(lathe('Variable bore duct',outer+list(reversed(inner)),64,m,.003),pi/64)]
         elif k=='elbow':
             R=max(l*.65,r*1.65);points=[(R*cos(i*pi/40),R*sin(i*pi/40),0) for i in range(21)]
             p=[tube_path('Curved pipe',points,r,r*.76,32,m)]

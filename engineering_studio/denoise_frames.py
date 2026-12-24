@@ -6,18 +6,8 @@ import pathlib,subprocess,argparse,tempfile
 import numpy as np
 from PIL import Image
 
-def write_pfm(path, rgb):
-    h,w,_=rgb.shape
-    with open(path,'wb') as f:
-        f.write(f'PF\n{w} {h}\n-1.0\n'.encode())
-        np.flipud(rgb).astype('<f4').tofile(f)
-def read_pfm(path):
-    with open(path,'rb') as f:
-        if f.readline().strip()!=b'PF':raise ValueError('Expected RGB PFM')
-        w,h=map(int,f.readline().split());scale=float(f.readline())
-        a=np.fromfile(f,dtype='<f4' if scale<0 else '>f4')
-    if a.size!=w*h*3 or not np.isfinite(scale) or scale==0:raise ValueError('Invalid PFM data')
-    return np.flipud(a.reshape(h,w,3))*abs(scale)
+from .pfm import write_pfm,read_pfm
+
 def denoise(src,dest,exe,threads=4):
     im=Image.open(src).convert('RGB');a=np.asarray(im,dtype=np.float32)/255
     with tempfile.TemporaryDirectory() as tmp:

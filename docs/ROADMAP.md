@@ -23,6 +23,17 @@
 - Scene, validation and per-frame version/byte receipts; successful one-frame repair and full-cache resume. Full physics bake/distributed cache remains future work.
 - 33 passing local unit tests; three native 2s smoke clips plus one 3s Sculta/OIDN preview (72 native frames, 420 sampled transform checks). CI workflow defined, not remotely executed.
 - See [v0.5 evidence](V05_VALIDATION.md). Full 30-second production 1080p and 4K tests from v0.4 still pending.
+## v0.6 — visual fidelity and engineering effects (initial implementation)
+- Optional precision metal finish and native Cycles HDR color/albedo/normal guides with external OIDN; benchmark against existing LDR filter.
+- Two new model-driven production templates: incompressible area-mean duct flow and exact axial heat diffusion; five templates total, original 50 assets preserved.
+- Explicit scientific units, conservation and PDE checks, native tracer/field frame validation and model-derived labels. Not CFD/FEA.
+- See [v0.6 evidence](V06_VALIDATION.md); owner review and full HD/4K gates remain.
+
+## v0.7 — proposed: engineering data and scene library
+- Prioritize native CAD/STEP imports, unit/axis verification, licensed asset manifests, reusable subsystem scenes and real solver data import with scientific provenance.
+- After short native previews and visual feedback, measure higher-resolution temporal quality and render budget. Avoid unvalidated engineering claims or an expensive new solver.
+- Evaluate data adapters reuse-first (available open-source compatible tools before glue code). Do not begin without owner direction.
+
 ## v1.0 — gated production
 - Manual visual review with a quality rubric: clarity, shape accuracy, stable details, temporal noise, motion, lighting, physics assumptions, color and output consistency.
 - Only claim verified capabilities; mark speculative physics as illustrative.

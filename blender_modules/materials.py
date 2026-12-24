@@ -7,7 +7,7 @@ def mat(name,c,metal,rough,micro=.0):
   bump=n.new('ShaderNodeBump');bump.inputs['Strength'].default_value=micro;bump.inputs['Distance'].default_value=.005;m.node_tree.links.new(noise.outputs['Fac'],bump.inputs['Height']);m.node_tree.links.new(bump.outputs['Normal'],bs.inputs['Normal'])
  return m
 
-def machined_finish(material):
+def machined_finish(material,precision=False):
     """Native Principled BSDF finish: subtle directional roughness, not geometry or texture substitution."""
     if not material.use_nodes or not material.name.startswith('EVS '):return False
     tree=material.node_tree;bs=tree.nodes.get('Principled BSDF')
@@ -22,4 +22,12 @@ def machined_finish(material):
     # Brushing is object anchored; keep pre-existing micro bump subtle.
     for node in tree.nodes:
         if node.bl_idname=='ShaderNodeBump':node.inputs['Strength'].default_value=.04;node.inputs['Distance'].default_value=.002
+    if precision:
+        tangent=tree.nodes.new('ShaderNodeTangent');tangent.direction_type='RADIAL';tangent.axis='Z'
+        tree.links.new(tangent.outputs['Tangent'],bs.inputs['Tangent'])
+        bs.inputs['Anisotropic'].default_value=.28
+        bs.inputs['Anisotropic Rotation'].default_value=0.
+        for node in tree.nodes:
+            if node.bl_idname=='ShaderNodeBump':node.inputs['Strength'].default_value=.025;node.inputs['Distance'].default_value=.0008
+        material['finish_mode']='native radial anisotropic illustrative metal'
     return True

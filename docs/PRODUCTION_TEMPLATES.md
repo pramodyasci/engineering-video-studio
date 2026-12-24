@@ -19,7 +19,7 @@ The factory never overwrites an existing job file. Native geometry is the defaul
 | screw_travel | Establish nut and bolt; thread and nominal lead; axial travel | Prescribed 1.5 turns and 0.24 scene units/turn = 0.36 scene units displacement. Not a threaded-contact solver. |
 | rotor_stator | Establish axial stage; rotating row; illustrated stator separation | Prescribed rotor rotation, cutaway casing, fixed stator during operation. No flow, thrust or efficiency simulation. |
 
-All three reuse existing asset families and palette. Edit validated generated JSON to change component dimensions, motion, lights and shot vectors, then rerun geometry/camera/engineering review. Changing duration stretches prescribed motion and shot rhythm; a 30s template clip is not a complete educational script.
+The original three plus the two v0.6 effects templates reuse existing asset families and palette. See [engineering effects](ENGINEERING_EFFECTS.md) for the model contracts and optional hdr_oidn mode. Edit validated generated JSON to change component dimensions, motion, lights and shot vectors, then rerun geometry/camera/engineering review. Changing duration stretches prescribed motion and shot rhythm; a 30s template clip is not a complete educational script.
 
 ## Per-shot sampling and budget profiles
 
@@ -32,7 +32,7 @@ All three reuse existing asset families and palette. Edit validated generated JS
 
 Use --seconds 30 (integer 2–120) at creation for a longer animation. Default HD duration is deliberately four seconds to avoid unexpected expensive renders. --denoise oidn changes preview denoising; pass official executable with --oidn. Native denoise needs compatible Blender. Plan before HD/4K, especially on CPU-only hardware.
 
-Budget model: coarse pixel-count × sample-count scale from v0.4's three-frame 1080p 32-sample CPU excerpt (49.30 s/frame; eight threads). 1.5s/frame floor approximates overhead. This is not calibrated across scenes, machines, adaptive settings or library versions; excludes scene build, denoise, encode. --max-estimated-seconds rejects jobs exceeding the estimate before creating the output folder. --render-timeout-seconds bounds native worker wall time for one invocation (scene build, denoising, encoding excluded). Timeout may leave some completed receipts; repeat same job to resume. Measured native seconds per shot are reported after rendering.
+Budget model: coarse pixel-count × sample-count scale from v0.4's three-frame 1080p 32-sample CPU excerpt (49.30 s/frame; eight threads). 1.5s/frame floor approximates overhead. This is not calibrated across scenes, machines, adaptive settings or library versions; excludes scene build, denoise, encode. --max-estimated-seconds rejects jobs exceeding the estimate before creating the output folder. --render-timeout-seconds bounds native worker wall time for one invocation (scene build, external LDR denoising, encoding excluded; the v0.6 integrated HDR guide pass is included). Timeout may leave some completed receipts; repeat same job to resume. Measured native seconds per shot are reported after rendering.
 
 ## Automated checks and human review
 

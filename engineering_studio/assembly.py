@@ -49,12 +49,16 @@ def validate_assembly(c,check_mesh=True):
     # Reuse existing render-setting validation contract.
     from .config import validate
     v={k:c[k] for k in ('name','frames','fps','width','height','samples','adaptive_threshold','lighting','denoise')}
+    if v['denoise']=='hdr_oidn':
+        if not c.get('production'):raise ValueError('HDR OIDN requires production frame receipts')
+        v['denoise']='oidn'
     validate(dict(v,schema_version=1,scene='impeller',rotation_turns=0,explode=False,show_tracers=False,camera_orbit=[-65,-45]))
     if not number(c['motion_end']) or not 0<c['motion_end']<=1:raise ValueError('Invalid motion_end')
     camera=c['camera'];keys(camera,{'position','target','ortho_scale'})
     if not xyz(camera['position']) or not xyz(camera['target']) or math.dist(camera['position'],camera['target'])<.1 or not number(camera['ortho_scale']) or camera['ortho_scale']<=0:raise ValueError('Invalid camera')
     if 'cinematic' in c:
-        q=c['cinematic'];keys(q,{'arc_degrees','machined_finish','seed','animated_seed','indirect_clamp','motion_blur'})
+        q=c['cinematic'];keys(q,{'arc_degrees','machined_finish','seed','animated_seed','indirect_clamp','motion_blur'},{'surface_finish'})
+        if 'surface_finish' in q and (q['surface_finish']!='precision' or not q['machined_finish']):raise ValueError('Invalid precision finish')
         if not number(q['arc_degrees']) or abs(q['arc_degrees'])>90:raise ValueError('Invalid camera arc')
         if any(type(q[k]) is not bool for k in ('machined_finish','animated_seed')):raise ValueError('Expected cinematic boolean')
         if type(q['seed']) is not int or not 0<=q['seed']<=2147483647:raise ValueError('Invalid render seed')
@@ -64,12 +68,12 @@ def validate_assembly(c,check_mesh=True):
     if not isinstance(nodes,list) or not 1<=len(nodes)<=100:raise ValueError('Expected 1–100 components')
     ids=set()
     for n in nodes:
-        keys(n,{'id','asset','parameters','location','motion'},{'rotation','parent','separation','section','geometry_backend'})
+        keys(n,{'id','asset','parameters','location','motion'},{'rotation','parent','separation','section','geometry_backend','effect'})
         if not id_ok(n['id']) or n['id'] in ids or n['asset'] not in CATALOG:raise ValueError('Bad or duplicate component identity')
         ids.add(n['id'])
         if not xyz(n['location']) or not xyz(n.get('rotation',[0,0,0])) or not isinstance(n['parameters'],dict):raise ValueError('Bad placement or parameters')
         if n.get('parent') is not None and not id_ok(n['parent']):raise ValueError('Invalid parent')
-        if 'geometry_backend' in n and (n['geometry_backend']!='sculta' or n['asset']!='straight_pipe'):
+        if 'geometry_backend' in n and (n['geometry_backend']!='sculta' or n['asset']!='straight_pipe' or n['parameters'].get('throat_ratio',1)!=1):
             raise ValueError('Sculta backend currently supports only straight_pipe')
         if check_mesh:
             for p in build(n['asset'],**n['parameters']):validate_part(p)
@@ -89,6 +93,10 @@ def validate_assembly(c,check_mesh=True):
         if 'section' in n:
             e=n['section'];keys(e,{'axis','offset','keep'})
             if e['axis'] not in ('X','Y','Z') or e['keep'] not in ('positive','negative') or not number(e['offset']):raise ValueError('Invalid local section')
+        if 'effect' in n:
+            from .engineering_effects import validate_effect
+            validate_effect(n,c)
+    if sum('effect' in n for n in nodes)>1:raise ValueError('One engineering effect per production job')
     if 'shots' in c:
         from .shots import validate_shots
         if 'cinematic' not in c or c['cinematic']['arc_degrees']!=0:raise ValueError('Shots require cinematic with zero legacy arc')

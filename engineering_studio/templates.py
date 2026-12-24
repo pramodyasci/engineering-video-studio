@@ -18,6 +18,8 @@ TEMPLATES={
     "gear_train":{"label":"Spur gears and bearing cutaway","concept":"24-tooth driver and 12-tooth follower; nominal ratio and staged lift."},
     "screw_travel":{"label":"Rotation to linear travel","concept":"Ideal prescribed bolt rotation and axial travel; no certified thread fit."},
     "rotor_stator":{"label":"Rotor and stator cutaway","concept":"Conceptual rotating and stationary rows with separated stator; no flow simulation."},
+    "venturi_flow":{"label":"Venturi mean-flow cutaway","concept":"Incompressible area-mean continuity; animated markers colored by model speed, not CFD."},
+    "heat_diffusion":{"label":"Axial heat diffusion","concept":"Exact heat-equation mode in a homogeneous constant-section tube; scientific false color."},
 }
 
 def _hold(id,position,target,lens,visible,purpose,action,ref):
@@ -84,15 +86,38 @@ def _rotor():
     return _base("rotor_stator",nodes,shots,[["shaft","rotor"],["shaft","casing"],["rotor","casing"],["stator","casing"]],.67),[
         ("Rotor and stator","Conceptual axial stage - no flow simulation"),("Rotating row","Orange = section face / casing remains fixed"),("Exploded axial stage","Stationary stator lifted for explanation")]
 
+def _flow():
+    node=_node("duct","straight_pipe",1.8,6.,[0,0,1.34],{"kind":"fixed"},
+               rotation=[0,math.pi/2,0],section={"axis":"Y","offset":0,"keep":"positive"},
+               effect={"type":"duct_flow","flow_lps":1.6,"clock_seconds":4.0,"particles":36})
+    node["parameters"]["throat_ratio"]=.5
+    ids=["duct"]
+    shots=[_orbit("establish",[-1.8,-12.5,4.8],[0,0,1.47],43,ids,"Establish full longitudinal duct","Stream markers enter, contract and exit","Fixed duct and support",8),
+           _dolly("throat",[.4,-11.6,4.1],[0,0,1.40],43,ids,"Show increased axial speed near throat","Continuity drives higher mean speed","Fixed sectional geometry",.93),
+           _hold("outlet",[2.,-12.8,4.7],[0,0,1.40],43,ids,"Reveal wider outlet region","Markers slow again downstream","Same stationary duct")]
+    c=_base("venturi_flow",[node],shots,[]);c["cinematic"]["surface_finish"]="precision"
+    return c,[("Venturi continuity","Cyan slow / gold fast - mean flow"),("Narrow throat","Narrower area - greater mean speed"),("Wider outlet","Flow rate conserved - no CFD")]
+
+def _heat():
+    node=_node("tube","straight_pipe",.9,6.,[0,0,1.12],{"kind":"fixed"},rotation=[0,math.pi/2,0],
+               effect={"type":"heat_diffusion","alpha_m2_s":.00008,"baseline_c":20.,"amplitude_c":80.,"clock_seconds":600.})
+    ids=["tube"]
+    shots=[_orbit("establish",[-1.6,-12.4,4.6],[0,0,1.28],44,ids,"Establish initial axial temperature profile","Hot center and cold fixed ends","Uniform tube cross-section",9),
+           _dolly("diffusion",[.1,-11.4,4.1],[0,0,1.26],43,ids,"Show continuous analytic cooling","Sine-mode amplitude decays","Fixed boundaries",.93),
+           _hold("cooling",[1.6,-12.2,4.5],[0,0,1.25],44,ids,"Show reduced peak temperature","Heat flows to fixed-temperature ends","Tube shape stays fixed")]
+    c=_base("heat_diffusion",[node],shots,[]);c["cinematic"]["surface_finish"]="precision"
+    return c,[("Axial heat diffusion","False color - blue cold / orange hot"),("Heat equation","Fixed ends - insulated sides"),("Cooling profile","Exact single mode - no FEA")]
+
 def make_template(name,profile="preview",seconds=None,geometry="native",denoise=None):
     if name not in TEMPLATES or profile not in PROFILES:raise ValueError("Unknown template/profile")
     if geometry not in ("native","sculta") or geometry=="sculta" and name!="gear_train":raise ValueError("Sculta supported only in gear_train")
-    cfg,labels={"gear_train":_gear,"screw_travel":_screw,"rotor_stator":_rotor}[name]()
+    cfg,labels={"gear_train":_gear,"screw_travel":_screw,"rotor_stator":_rotor,"venturi_flow":_flow,"heat_diffusion":_heat}[name]()
     w,h,fps,default_duration,samples,thresholds,default_denoise=PROFILES[profile]
     dur=default_duration if seconds is None else seconds
     if type(dur) is not int or not 2<=dur<=120:raise ValueError("Template duration must be 2-120 integer seconds")
     cfg.update(name=f"{name}_{profile}_{dur}s",frames=fps*dur,fps=fps,width=w,height=h,samples=max(samples),
                adaptive_threshold=min(thresholds),denoise=denoise or default_denoise)
+    if denoise=="hdr_oidn":cfg["cinematic"]["surface_finish"]="precision"
     for n in cfg["components"]:
         if geometry=="native":n.pop("geometry_backend",None)
     settings={}

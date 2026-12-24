@@ -28,7 +28,7 @@ def run_job(args):
         from .sculta import verify_runtime
         command=verify_runtime(args.sculta_runtime)
     # Fail before expensive native rendering if selected post-processing cannot run.
-    if cfg['denoise']=='oidn' and not args.oidn:raise ValueError('OIDN mode requires --oidn /path/to/oidnDenoise')
+    if cfg['denoise'] in ('oidn','hdr_oidn') and not args.oidn:raise ValueError('OIDN mode requires --oidn /path/to/oidnDenoise')
     if args.oidn and cfg['denoise'] in ('native','off','nlmeans'):raise ValueError('OIDN is incompatible with selected denoise mode')
     if args.oidn:require(args.oidn)
     production=cfg.get('production')
@@ -103,7 +103,10 @@ def run_job(args):
         for start in range(0,len(missing),args.chunk):
             batch=missing[start:start+args.chunk]
             cmd=[args.blender,'-b',str(scene),'-t',str(args.threads),'--python-exit-code','1','--python',str(ROOT/'scripts/render_frames.py'),'--',str(frames),json.dumps(batch)]
-            if production:cmd.append(json.dumps({'fingerprint':fp,'plan':plan}))
+            if production:
+                context={'fingerprint':fp,'plan':plan}
+                if cfg['denoise']=='hdr_oidn':context['hdr_oidn']={'exe':str(pathlib.Path(shutil.which(args.oidn)).resolve()),'threads':args.threads}
+                cmd.append(json.dumps(context))
             timeout=None
             if args.render_timeout_seconds is not None:
                 timeout=args.render_timeout_seconds-(time.monotonic()-render_start)
@@ -116,7 +119,10 @@ def run_job(args):
         if args.oidn:raise ValueError('Choose either nlmeans or OIDN, not both')
         from .postprocess import nlmeans_sequence
         use=out/'denoised_frames';nlmeans_sequence(frames,use,cfg,args.ffmpeg,args.threads,log)
-    if args.oidn:
+    if cfg['denoise']=='hdr_oidn':
+        use=out/'denoised_frames'
+        if check_sequence(use,cfg):raise RuntimeError('Guided HDR sequence invalid')
+    elif args.oidn:
         if cfg['denoise']=='native':raise ValueError('Do not apply standalone LDR denoising after native denoising')
         if cfg['denoise']=='off':raise ValueError('Project has denoise disabled')
         require(args.oidn)
@@ -139,7 +145,7 @@ def run_job(args):
     if production:encode+=['-vf',overlay_filter(cfg)]
     run_cmd(encode+['-c:v','libx264','-crf','17','-pix_fmt','yuv420p','-movflags','+faststart',str(tmp)],log)
     video=validate_video(tmp,cfg,args.ffprobe,args.ffmpeg);tmp.replace(dest)
-    report={'status':'pass','video':video,'native_frames':cfg['frames'],'selected_frames':use.name,'denoise_method':'ffmpeg_nlmeans' if cfg['denoise']=='nlmeans' else ('external_oidn' if args.oidn else ('native' if cfg['denoise']=='native' else 'none')),'elapsed_seconds_this_run':round(time.monotonic()-t,2),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'scene_checks':json.loads((out/'scene_validation.json').read_text()),'limitations':['Not certified CAD, CFD or collision simulation.','File verification is not visual quality certification.']}
+    report={'status':'pass','video':video,'native_frames':cfg['frames'],'selected_frames':use.name,'denoise_method':'external_oidn_hdr_guided' if cfg['denoise']=='hdr_oidn' else ('ffmpeg_nlmeans' if cfg['denoise']=='nlmeans' else ('external_oidn' if args.oidn else ('native' if cfg['denoise']=='native' else 'none'))),'elapsed_seconds_this_run':round(time.monotonic()-t,2),'sha256':hashlib.sha256(dest.read_bytes()).hexdigest(),'scene_checks':json.loads((out/'scene_validation.json').read_text()),'limitations':['Not certified CAD, CFD or collision simulation.','File verification is not visual quality certification.']}
     if production:
         report['production']=quality;quality['video_sha256']=report['sha256'];quality['video_file_verified']=True
         atomic_json(out/'production_report.json',quality)
@@ -151,7 +157,7 @@ def main(argv=None):
     p=sub.add_parser('validate');p.add_argument('project')
     p=sub.add_parser('templates');ts=p.add_subparsers(dest='template_command',required=True)
     ts.add_parser('list')
-    q=ts.add_parser('create');q.add_argument('template');q.add_argument('--profile',choices=['smoke','preview','1080p','4k'],default='preview');q.add_argument('--seconds',type=int);q.add_argument('--geometry',choices=['native','sculta'],default='native');q.add_argument('--denoise',choices=['off','nlmeans','oidn','native']);q.add_argument('--output',required=True)
+    q=ts.add_parser('create');q.add_argument('template');q.add_argument('--profile',choices=['smoke','preview','1080p','4k'],default='preview');q.add_argument('--seconds',type=int);q.add_argument('--geometry',choices=['native','sculta'],default='native');q.add_argument('--denoise',choices=['off','nlmeans','oidn','hdr_oidn','native']);q.add_argument('--output',required=True)
     q=sub.add_parser('plan');q.add_argument('project')
     p=sub.add_parser('assets');a=p.add_subparsers(dest='asset_command',required=True)
     a.add_parser('list')

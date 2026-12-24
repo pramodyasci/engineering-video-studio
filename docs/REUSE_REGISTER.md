@@ -68,3 +68,15 @@ Measured benchmark and render details are in [V04_VALIDATION.md](V04_VALIDATION.
 | CI | Python unittest, GitHub Actions with FFmpeg, existing headless Blender | Define workflow; local tests run, remote workflow still unverified. Isolated owner-provisioned manual runner only for native smoke. |
 
 No extra upstream repository downloads or commercial assets. Native tools verified locally: Blender 4.3.2, FFmpeg 7.1.6 with blackframe/signalstats/metadata/drawtext/drawbox, DejaVu Sans and Mono via fontconfig; optional v0.4 OIDN and Sculta retained. See [production guide](PRODUCTION_TEMPLATES.md) and [validation evidence](V05_VALIDATION.md).
+
+## v0.6 — visual fidelity and engineering effects
+| Capability | Existing candidate | Decision / verification |
+|---|---|---|
+| Mean-flow visualization | EVS effects_math.FlowTravel, radius, mean_speed and native Blender animation | Reuse area-mean continuity and travel-time integration. Add explicit metric scale, model-driven color, conservative marker clearance and native frame checks. Not CFD. |
+| Constricted cutaway | EVS lathe, original straight_pipe, Blender Exact Boolean | Add optional bore ratio; preserve old defaults and 50 assets. Half-segment angular phase avoids degeneracy in longitudinal section. Sculta remains constant-bore only. |
+| Thermal field | EVS rod_temperature, native Blender math and color-ramp nodes | Exact single sine mode and animation of its temporal factor; no new PDE engine. SciPy available but unnecessary; scikit-fem and PyVista not installed; no solver download. |
+| Surface detail | Existing machined metal plus native Blender Principled anisotropy, tangent and bump nodes | Add optional precision finish; no texture collection or proprietary materials. |
+| Scene-linear denoise | Cycles native denoising store passes, Blender EXR IO, existing PFM helper and official OIDN 2.3.3 CPU runtime | Reused existing binary and native compositor; pass proof tested although native denoising not compiled in this Blender build. HDR raw/noisy albedo/normal guide path, followed by AgX. LDR outperformed HDR on one matched low-sample proxy; maintain optional HDR and established defaults. |
+| Production and QA | Existing frame-plan, receipts, FFmpeg typography and QA | Add model-derived telemetry and dual raw/selected receipt validation, no second pipeline. |
+
+No additional repo downloads, new paid service or required solver dependency. See [v0.6 evidence](V06_VALIDATION.md).

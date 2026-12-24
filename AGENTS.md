@@ -26,3 +26,7 @@ Applies to this repository and all future changes unless the project owner expli
 
 ## Production gate (v0.5)
 - Use the existing [production template factory and quality workflow](docs/PRODUCTION_TEMPLATES.md) before adding a new production subsystem. Prefer smoke / preview plans; budget high-resolution renders explicitly, and use native frame receipts, scene/config/tool fingerprints and scoped FFmpeg QA. Label illustrative models, do not bypass hard gates, and do not call automated file checks owner approval. Review source geometry, visibility, temporal stability and real GPU/CPU cost before publishing films.
+
+## Scientific effects and visual fidelity (v0.6)
+- Use [the documented analytic effects contract](docs/ENGINEERING_EFFECTS.md) for engineering quantities and scientific color. Distinguish field data from appearance, model time from screen time, and continuity/closed-form models from CFD/FEA. Keep labels derived from values; test units, conservation, boundaries and native frame evaluation.
+- Compare denoising modes on matched scenes against a higher-sample proxy. HDR guides are optional, not a universal quality upgrade. Preserve raw bytes and selected-frame receipts, examine motion/occlusion and record clipping, sample counts and limits before claiming improvements.

@@ -13,6 +13,7 @@ from blender_modules.asset_bridge import collection_asset,instance,sculta_pipe_c
 from blender_modules.cinematic import aim,world_hdri,studio_lights,cycles_preset,assembly_cinematic,native_shot_cameras
 from blender_modules.geometry import box
 from blender_modules.materials import mat,machined_finish
+from blender_modules.engineering_effects import build_effects,validate_effect_frame,effect_report
 args=sys.argv[sys.argv.index('--')+1:];cfg=load_assembly(args[0]);out=pathlib.Path(args[1]).resolve();out.mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True);s=bpy.context.scene
 def native_section(collection,section):
@@ -73,7 +74,14 @@ for n in order:
                 for kp in fc.keyframe_points:kp.interpolation='LINEAR'
 # Stage, camera and native lighting presets.
 base=mat('Stage graphite',(.025,.034,.045),.05,.58) if 'cinematic' in cfg else mat('Stage graphite',(.045,.07,.1),.35,.4)
-box('Display plinth',(0,0,-.14),(5.6,3.2,.24),base,.04);box('Studio floor',(0,0,-.30),(100,100,.1),base,0)
+effect_nodes=[n for n in cfg['components'] if 'effect' in n]
+stage_length=max([5.6]+[n['parameters'].get('length',2.2)+.6 for n in effect_nodes])
+box('Display plinth',(0,0,-.14),(stage_length,3.2,.24),base,.04);box('Studio floor',(0,0,-.30),(100,100,.1),base,0)
+for n in effect_nodes:
+    if n.get('rotation')==[0,math.pi/2,0] and n['location'][2]>n['parameters']['diameter']/2:
+        d=n['parameters']['diameter'];length=n['parameters']['length'];z=n['location'][2]-d/2
+        for side in (-1,1):
+            box('Illustrative display support',(n['location'][0]+side*length*.37,n['location'][1],z/2-.03),(.38,d*.52,z+.02),base,.025)
 cd=bpy.data.cameras.new('Assembly camera');cam=bpy.data.objects.new('Assembly camera',cd);s.collection.objects.link(cam);s.camera=cam
 cam.location=cfg['camera']['position'];aim(cam,cfg['camera']['target']);cd.type='ORTHO';cd.ortho_scale=cfg['camera']['ortho_scale']
 world_hdri(ROOT/'assets/hdri/blocky_photo_studio_2k.hdr',.30,.25);studio_lights(cfg['lighting'],cfg['camera']['target']);cycles_preset(s,'review',cfg['denoise']=='native')
@@ -81,7 +89,9 @@ s.cycles.samples=cfg['samples'];s.cycles.adaptive_threshold=cfg['adaptive_thresh
 cinema=None
 if 'cinematic' in cfg:
     cinema=assembly_cinematic(s,cam,cfg)
-    cinema['finished_materials']=[m.name for m in bpy.data.materials if cfg['cinematic']['machined_finish'] and machined_finish(m)]
+    cinema['finished_materials']=[m.name for m in bpy.data.materials if cfg['cinematic']['machined_finish'] and machined_finish(m,cfg['cinematic'].get('surface_finish')=='precision')]
+    cinema['surface_finish']=cfg['cinematic'].get('surface_finish','classic')
+effects=build_effects(cfg,objects,pivots)
 shot_cameras=native_shot_cameras(s,cfg['shots']) if 'shots' in cfg else {}
 shot_margins={k:1. for k in shot_cameras}
 from engineering_studio.production import HEADER_FRACTION
@@ -93,6 +103,7 @@ for f in range(1,cfg['frames']+1):
     shot=active_shot(cfg['shots'],f) if shot_cameras else None
     active_cam=shot_cameras[shot['id']] if shot else cam
     if s.camera!=active_cam:raise RuntimeError('Native timeline camera marker did not switch at frame '+str(f))
+    validate_effect_frame(effects,cfg,f,s,active_cam,deps)
     frame_margin=1.
     visible=set(shot['visible']) if shot else set(objects)
     for n in order:
@@ -145,4 +156,4 @@ if maxerr>1e-4:raise RuntimeError('Native motion validation failed: '+str(maxerr
 if 'production' in cfg and header_gap<.008:raise RuntimeError('Required subject overlaps annotation header: '+str(header_gap))
 if margin<.015:raise RuntimeError('Camera framing below margin: '+str(margin)+' shot margins='+str(shot_margins))
 s.frame_set(1);bpy.ops.file.pack_all();bpy.ops.wm.save_as_mainfile(filepath=str(out/'scene.blend'),compress=True)
-(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'cinematic':cinema,'shot_margins':shot_margins,'annotation_header_gap':header_gap if 'production' in cfg else None,'geometry_backend_checks':backend_checks,'proven_disjoint_aabb_candidates':clearance_proofs,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))
+(out/'scene_validation.json').write_text(json.dumps({'status':'passed_native_motion_and_framing','evaluated_transforms':checks,'max_channel_error':maxerr,'minimum_camera_margin':margin,'cinematic':cinema,'shot_margins':shot_margins,'annotation_header_gap':header_gap if 'production' in cfg else None,'geometry_backend_checks':backend_checks,'engineering_effects':effect_report(effects),'proven_disjoint_aabb_candidates':clearance_proofs,'gear_relations':gears,'gear_max_errors':gear_errors,'sections':sections,'unapproved_aabb_overlap_candidates':{k:{'first_frame':v[0],'frames':len(v)} for k,v in warnings.items()},'limitations':'Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances.'},indent=2))

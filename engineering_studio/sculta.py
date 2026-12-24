@@ -46,6 +46,7 @@ def verify_runtime(root):
 
 def pipe_spec(parameters):
     """Mirror native straight_pipe's 64-sided annulus. Scene unit = metre for GLB exchange."""
+    if parameters.get("throat_ratio",1)!=1:raise ValueError("Sculta adapter supports constant bore only")
     a = CATALOG["straight_pipe"]
     d, l = (parameters.get(k, getattr(a,k)) for k in ("diameter","length"))
     if any(type(x) not in (float,int) or not math.isfinite(x) or not .05 <= x <= 1000 for x in (d,l)):

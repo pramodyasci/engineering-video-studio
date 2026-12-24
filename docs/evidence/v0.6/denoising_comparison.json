@@ -1,0 +1,29 @@
+{
+  "fixture": "Existing v0.5 gear hybrid preview scene, frame 18, 480x270; matched camera and source scene; 16 sample raw input and 192 sample reference proxy (threshold .005); not ground truth.",
+  "metrics": "Full-image display RGB [0,1], against high-sample proxy; no motion/temporal measurement.",
+  "guide_stats": {
+    "linear_color_max": 17.3984,
+    "albedo_max": 5.2828,
+    "albedo_clipped_component_fraction": 0.00060957,
+    "normal_range_approx": [
+      -0.932,
+      0.955
+    ],
+    "guided_post_seconds": 0.452
+  },
+  "results": {
+    "raw": {
+      "mae": 0.017097504639715967,
+      "rmse": 0.029959320517813703
+    },
+    "ldr": {
+      "mae": 0.0057610445412732995,
+      "rmse": 0.013072329634521656
+    },
+    "guided": {
+      "mae": 0.006803417251674333,
+      "rmse": 0.014653293635591202
+    }
+  },
+  "conclusion": "Both improve this noisy input; standalone LDR has lower error on this fixture. Retain experimental HDR mode and existing default profiles."
+}

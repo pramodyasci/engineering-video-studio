@@ -7,6 +7,12 @@ if ctx:
     sys.path.insert(0,str(pathlib.Path(__file__).resolve().parents[1]))
     from engineering_studio.production import settings_for_frame,sha_file,atomic_json
 out.mkdir(parents=True,exist_ok=True)
+hdr=ctx.get('hdr_oidn') if ctx else None
+if hdr:
+    import tempfile
+    from blender_modules.hdr_guides import setup_guides,denoise_guided
+    transient=tempfile.TemporaryDirectory(prefix='hdr-guides-',dir=out.parent)
+    setup_guides(s,transient.name)
 for f in frames:
     s.frame_set(f);tmp=out/f'.frame_{f:06d}.png';target=out/f'frame_{f:06d}.png'
     if ctx:
@@ -19,5 +25,11 @@ for f in frames:
     if ctx:
         stats.update(fingerprint=ctx['fingerprint'],shot=row['id'],samples=s.cycles.samples,
                      adaptive_threshold=row['adaptive_threshold'],actual_adaptive_threshold=s.cycles.adaptive_threshold,sha256=sha_file(target))
+        if hdr:
+            selected=out.parent/'denoised_frames'/target.name
+            stats['hdr_guide']=denoise_guided(s,transient.name,f,selected,hdr['exe'],hdr['threads'])
+            stats['hdr_guide']['selected_sha256']=sha_file(selected)
         atomic_json(target.with_suffix('.json'),stats)
     print('STUDIO_FRAME',json.dumps(stats),flush=True)
+
+if hdr:transient.cleanup()

@@ -43,6 +43,10 @@ def validate_production(cfg):
             value=s[field]
             if not isinstance(value,str) or not 1<=len(value)<=limit or not SAFE_LABEL.fullmatch(value) or not value.strip():
                 raise ValueError("Invalid or overlong production label "+field)
+    if any("effect" in n for n in cfg.get("components",[])):
+        for s in settings.values():
+            if len(s["title"])>26 or len(s["detail"])>38:
+                raise ValueError("Effects need shorter labels to reserve telemetry columns")
     if cfg["samples"] != max(s["samples"] for s in settings.values()):
         raise ValueError("Base sample count must equal highest per-shot sample ceiling")
     return p
@@ -83,11 +87,17 @@ def frame_receipt_valid(folder,cfg,frame,plan,fp):
     try:
         receipt=json.loads(image.with_suffix(".json").read_text())
         row=settings_for_frame(plan,frame)
-        return (receipt["fingerprint"]==fp and receipt["frame"]==frame and receipt["shot"]==row["id"]
+        valid=(receipt["fingerprint"]==fp and receipt["frame"]==frame and receipt["shot"]==row["id"]
                 and receipt["samples"]==row["samples"] and receipt["adaptive_threshold"]==row["adaptive_threshold"]
                 and math.isclose(receipt["actual_adaptive_threshold"],row["adaptive_threshold"],rel_tol=1e-6)
                 and type(receipt["seconds"]) in (int,float) and math.isfinite(receipt["seconds"]) and receipt["seconds"]>=0
                 and png_valid(image,cfg["width"],cfg["height"]) and receipt["sha256"]==sha_file(image))
+        if cfg.get("denoise")=="hdr_oidn":
+            selected=Path(folder).parent/"denoised_frames"/image.name
+            guide=receipt["hdr_guide"]
+            valid=valid and guide["filter"].startswith("OIDN RT HDR") and png_valid(selected,cfg["width"],cfg["height"]) and guide["selected_sha256"]==sha_file(selected)
+            valid=valid and all(type(guide[k]) in (int,float) and math.isfinite(guide[k]) for k in ("seconds","color_max","albedo_out_of_range_fraction","linear_output_max"))
+        return valid
     except (OSError,ValueError,KeyError,TypeError):return False
 
 def production_missing(folder,cfg,plan,fp):
@@ -96,8 +106,15 @@ def production_missing(folder,cfg,plan,fp):
 def measured_shot_times(folder,plan):
     output=[]
     for row in plan:
-        times=[json.loads((Path(folder)/f"frame_{f:06d}.json").read_text())["seconds"] for f in range(row["start"],row["end"]+1)]
-        output.append({**row,"native_frames":len(times),"render_seconds":round(sum(times),3),"mean_seconds":round(sum(times)/len(times),3)})
+        receipts=[json.loads((Path(folder)/f"frame_{f:06d}.json").read_text()) for f in range(row["start"],row["end"]+1)]
+        times=[r["seconds"] for r in receipts]
+        stats={**row,"native_frames":len(times),"render_seconds":round(sum(times),3),"mean_seconds":round(sum(times)/len(times),3)}
+        if "hdr_guide" in receipts[0]:
+            guides=[r["hdr_guide"] for r in receipts]
+            stats.update(hdr_post_seconds=round(sum(g["seconds"] for g in guides),3),
+                         hdr_max_linear_input=max(g["color_max"] for g in guides),
+                         hdr_max_albedo_clipped_fraction=max(g["albedo_out_of_range_fraction"] for g in guides))
+        output.append(stats)
     return output
 
 def overlay_filter(cfg):
@@ -105,9 +122,27 @@ def overlay_filter(cfg):
     w,h=cfg["width"],cfg["height"]
     # The title and explanatory detail use consistent scale, not a watermark.
     filter_parts=[f"drawbox=x=0:y=0:w=iw:h={math.ceil(h*HEADER_FRACTION)}:color=0x111a24@0.94:t=fill"]
+    effect=next((n for n in cfg.get("components",[]) if "effect" in n),None)
+    if effect:
+        from .engineering_effects import flow_analytics,flow_model,heat_factor
+        e=effect["effect"]
+        flow=flow_analytics(flow_model(effect)) if e["type"]=="duct_flow" else None
     for shot in cfg["shots"]:
         s=cfg["production"]["shots"][shot["id"]]
         enable=f"between(n,{shot['start']-1},{shot['end']-1})"
-        for text,y,sz,color,font in [(s["title"],.012,.052,"white","DejaVu Sans"),(s["detail"],.075,.038,"0xc9d9e7","DejaVu Sans Mono")]:
+        detail=s["detail"]
+        if effect and e["type"]=="heat_diffusion" and shot["id"]=="establish":
+            detail=f"Blue {e['baseline_c']:g} C / orange {e['baseline_c']+e['amplitude_c']:g} C"
+        for text,y,sz,color,font in [(s["title"],.012,.052,"white","DejaVu Sans"),(detail,.075,.038,"0xc9d9e7","DejaVu Sans Mono")]:
             filter_parts.append(f"drawtext=font='{font}':text='{text}':expansion=none:fontcolor={color}:fontsize={max(9,round(h*sz))}:x={round(.035*w)}:y={round(h*y)}:enable='{enable}'")
+        if effect:
+            if flow:
+                telemetry=(f"Q {flow['flow_lps']:.2f} L/s",f"{flow['inlet_m_s']:.2f}-{flow['throat_m_s']:.2f} m/s ({flow['speed_ratio']:.1f}x)")
+            else:
+                start=(shot['start']-1)/(cfg['frames']-1)*e['clock_seconds'];end=(shot['end']-1)/(cfg['frames']-1)*e['clock_seconds']
+                peak=lambda t:e['baseline_c']+e['amplitude_c']*heat_factor(effect,t)
+                telemetry=(f"Peak {peak(start):.0f}-{peak(end):.0f} C",f"Model time {start:.0f}-{end:.0f} s")
+            for text,y,sz,color,font in [(telemetry[0],.012,.045,"0xf6be63","DejaVu Sans Mono"),(telemetry[1],.075,.032,"0xc9d9e7","DejaVu Sans Mono")]:
+                if not SAFE_LABEL.fullmatch(text):raise ValueError("Unsafe generated metrics")
+                filter_parts.append(f"drawtext=font='{font}':text='{text}':expansion=none:fontcolor={color}:fontsize={max(8,round(h*sz))}:x=w-text_w-{round(.035*w)}:y={round(h*y)}:enable='{enable}'")
     return ",".join(filter_parts)

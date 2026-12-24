@@ -1,4 +1,4 @@
-# Engineering Video Studio — v0.5.0
+# Engineering Video Studio — v0.6.0
 A code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
@@ -69,6 +69,15 @@ Three reusable original engineering templates: gear train and bearing cutaway, i
 
 See [Production templates and quality gates](docs/PRODUCTION_TEMPLATES.md) and [v0.5 evidence](docs/V05_VALIDATION.md). Machine checks do not substitute for owner visual/engineering review; the 30-second 1080p and 4K quality gates remain.
 
+## Visual fidelity and engineering effects (v0.6)
+Two additional native scientific templates: Venturi continuity with speed-colored moving markers and a longitudinal cutaway, and exact one-dimensional axial heat diffusion with a calibrated false-color field. Precision machined metal and optional Cycles scene-linear color/albedo/normal guided CPU OIDN are integrated with the existing production workflow. The 50-asset catalog is preserved; this is not CFD or FEA.
+
+    python -m engineering_studio templates create venturi_flow --profile preview --output outputs/flow.json
+    python -m engineering_studio templates create heat_diffusion --profile preview --output outputs/heat.json
+    python -m engineering_studio plan outputs/flow.json
+
+See [engineering effects and practical workflow](docs/ENGINEERING_EFFECTS.md) and [v0.6 evidence](docs/V06_VALIDATION.md). The HDR-guided option is experimental; current profile defaults remain unchanged.
+
 ## Architecture
 | Module | Function |
 |---|---|
@@ -82,6 +91,9 @@ See [Production templates and quality gates](docs/PRODUCTION_TEMPLATES.md) and [
 | engineering_studio/cli.py | Validate config, build, resume render, optional denoise, encode and verify |
 | engineering_studio/templates.py | Reusable original shot/job factory |
 | engineering_studio/production.py | Per-shot budgets, receipt cache, annotation contract |
+| engineering_studio/engineering_effects.py | Explicit units, validated flow and heat models |
+| blender_modules/engineering_effects.py | Native marker animation and analytical shader field |
+| blender_modules/hdr_guides.py | Optional scene-linear EXR / OIDN RT HDR adapter |
 | engineering_studio/quality.py | FFmpeg shot-aware luma/black-frame screening |
 | engineering_studio/qa.py | PNG CRC/dimensions, MP4 dimensions/FPS/frame count and full decode |
 | tests/test_core.py | Unit tests for math, config and file integrity |
@@ -90,9 +102,9 @@ See [Production templates and quality gates](docs/PRODUCTION_TEMPLATES.md) and [
 1. Parametric modelling: 50 reusable original visual assets, configurable mesh generators and OBJ export. CAD/STEP import integration planned.
 2. Materials: procedural PBR materials plus CC0 HDRI. Expanded material library planned.
 3. Mechanical animation: declarative assembly system, six motion modes, native drivers and local section views. Conservative overlap warnings, not certified tooth contact or exact mesh collision checks.
-4. Visual effects: analytical math and decorative tracer overlay implemented. Full CFD, liquid, smoke and fire bakes are not implemented/verified.
+4. Visual effects: native area-mean continuity with cutaway, analytical axial heat diffusion, and earlier artistic tracers. Full CFD, FEA, liquid, smoke and fire bakes are not implemented/verified.
 5. Rendering: Cycles, lighting, camera, packed HDRI, optional CPU denoiser. Production-length 1080p/4K benchmark remains.
-6. Integration: initial end-to-end CLI and machine checks verified. Full visual QA, production templates and automated CI remain planned.
+6. Integration: five reusable production templates, local automated QA and CI definition. Human visual review, remotely verified CI and production-length render gates remain.
 
 ## Scope
 The impeller is an illustrative concept, not a manufacturer-verified design. The cyan tracers are qualitative artistic markers, not a simulated velocity field. Visual inspection remains required. File checks do not prove physical accuracy, lack of collisions or absence of flicker. No script, narration, music or publishing automation is included.
