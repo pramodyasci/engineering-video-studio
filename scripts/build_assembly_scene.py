@@ -10,7 +10,7 @@ from engineering_studio.shots import active_shot
 from engineering_studio.sculta import glb_valid
 from engineering_studio.kinematics import smoothstep, screw_travel
 from blender_modules.asset_bridge import collection_asset,instance,sculta_pipe_collection
-from blender_modules.cinematic import aim,world_hdri,studio_lights,cycles_preset,assembly_cinematic,native_shot_cameras
+from blender_modules.cinematic import aim,world_hdri,studio_lights,cycles_preset,assembly_cinematic,native_shot_cameras,material_lights
 from blender_modules.geometry import box
 from blender_modules.materials import mat,machined_finish
 from blender_modules.engineering_effects import build_effects,validate_effect_frame,effect_report
@@ -84,15 +84,21 @@ for n in effect_nodes:
             box('Illustrative display support',(n['location'][0]+side*length*.37,n['location'][1],z/2-.03),(.38,d*.52,z+.02),base,.025)
 cd=bpy.data.cameras.new('Assembly camera');cam=bpy.data.objects.new('Assembly camera',cd);s.collection.objects.link(cam);s.camera=cam
 cam.location=cfg['camera']['position'];aim(cam,cfg['camera']['target']);cd.type='ORTHO';cd.ortho_scale=cfg['camera']['ortho_scale']
-world_hdri(ROOT/'assets/hdri/blocky_photo_studio_2k.hdr',.30,.25);studio_lights(cfg['lighting'],cfg['camera']['target']);cycles_preset(s,'review',cfg['denoise']=='native')
+rig=cfg.get('cinematic',{}).get('material_rig')
+if rig:
+    light_report=material_lights(ROOT/'assets/hdri/blocky_photo_studio_2k.hdr',rig,cfg['camera']['target'])
+else:
+    world_hdri(ROOT/'assets/hdri/blocky_photo_studio_2k.hdr',.30,.25);studio_lights(cfg['lighting'],cfg['camera']['target']);light_report={'name':cfg['lighting'],'hdri_strength':.30}
+cycles_preset(s,'review',cfg['denoise']=='native')
 s.cycles.samples=cfg['samples'];s.cycles.adaptive_threshold=cfg['adaptive_threshold'];s.render.resolution_x=cfg['width'];s.render.resolution_y=cfg['height'];s.render.fps=cfg['fps'];s.frame_start=1;s.frame_end=cfg['frames'];s.render.image_settings.color_mode='RGB';s.render.filepath='//frames/frame_'
 cinema=None
 if 'cinematic' in cfg:
     cinema=assembly_cinematic(s,cam,cfg)
     cinema['finished_materials']=[m.name for m in bpy.data.materials if cfg['cinematic']['machined_finish'] and machined_finish(m,cfg['cinematic'].get('surface_finish')=='precision')]
     cinema['surface_finish']=cfg['cinematic'].get('surface_finish','classic')
+    cinema['lighting']=light_report
 effects=build_effects(cfg,objects,pivots)
-shot_cameras=native_shot_cameras(s,cfg['shots']) if 'shots' in cfg else {}
+shot_cameras=native_shot_cameras(s,cfg['shots'],cfg.get('cinematic',{}).get('dof_fstop',0),cfg.get('cinematic',{}).get('sharp_shots',[])) if 'shots' in cfg else {}
 shot_margins={k:1. for k in shot_cameras}
 from engineering_studio.production import HEADER_FRACTION
 header_gap=1.

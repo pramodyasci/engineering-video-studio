@@ -1,0 +1,45 @@
+{
+  "source_sha256": "8338365aff02b099ad4a2aa36d95e8703c03a7cc05bbf0ae0cff159ec7982984",
+  "cadquery_version": "2.7.0",
+  "units": "mm (CadQuery/OCCT STEP importer)",
+  "solid_count": 1,
+  "brep_valid": true,
+  "brep_volume_mm3": 40212.38596595024,
+  "brep_bounds_mm": [
+    [
+      -20.0,
+      -20.0,
+      0.0
+    ],
+    [
+      20.0,
+      20.0,
+      50.0
+    ]
+  ],
+  "scope": "Exact source solid imported as OCCT BRep; render mesh is tessellated, not production tolerance certification.",
+  "mesh": {
+    "vertices": 504,
+    "faces": 1008,
+    "closed_manifold": true,
+    "volume": 0.04019572219678608
+  },
+  "mesh_volume_mm3": 40195.722196786075,
+  "volume_relative_error": 0.000414393942659267,
+  "mesh_bounds_mm": [
+    [
+      -20.0,
+      -19.99378364001633,
+      0.0
+    ],
+    [
+      20.0,
+      19.993783640016325,
+      50.0
+    ]
+  ],
+  "max_sampled_bound_error_mm": 0.0062163599836750905,
+  "tessellation_tolerance_mm": 0.03,
+  "mm_per_scene_unit": 100.0,
+  "mesh_scope": "Closed oriented triangle mesh; bounding box and volume checks are not a global Hausdorff or fit proof"
+}

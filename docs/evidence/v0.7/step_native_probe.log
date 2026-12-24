@@ -1,0 +1,5 @@
+{"native_blender": "4.3.2", "dimensions_scene_units": [0.4000000059604645, 0.399875670671463, 0.5], "expected_dimensions_scene_units": [0.4, 0.3998756728003265, 0.5], "mesh_volume_scene3": 0.04019572112355077, "closed_manifold": true}
+Blender 4.3.2
+OBJ import of 'step_sleeve.obj' took 0.96 ms
+
+Blender quit

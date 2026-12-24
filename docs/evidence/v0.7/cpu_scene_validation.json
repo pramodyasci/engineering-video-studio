@@ -1,0 +1,74 @@
+{
+  "status": "passed_native_motion_and_framing",
+  "evaluated_transforms": 336,
+  "max_channel_error": 8.425360285002625e-07,
+  "minimum_camera_margin": 0.10279975831508636,
+  "cinematic": {
+    "arc_degrees": 0,
+    "seed": 17,
+    "animated_seed": false,
+    "indirect_clamp": 4,
+    "caustics": false,
+    "motion_blur": 0.12,
+    "render_preset": "cpu_fast",
+    "persistent_data": true,
+    "max_bounces": 4,
+    "diffuse_bounces": 1,
+    "glossy_bounces": 2,
+    "transmission_bounces": 2,
+    "dof_fstop": 11.0,
+    "view_transform": "AgX",
+    "blender_version": "4.3.2",
+    "finished_materials": [
+      "EVS steel"
+    ],
+    "surface_finish": "precision",
+    "lighting": {
+      "name": "steel",
+      "hdri_strength": 0.26,
+      "hdri_rotation": 0.32,
+      "lights": 3,
+      "powers_w": [
+        1100,
+        520,
+        1500
+      ]
+    }
+  },
+  "shot_margins": {
+    "establish": 0.19489142298698425,
+    "mesh_detail": 0.10279975831508636,
+    "separation": 0.12421821057796478
+  },
+  "annotation_header_gap": 0.02760975122451781,
+  "geometry_backend_checks": {},
+  "engineering_effects": {},
+  "proven_disjoint_aabb_candidates": {
+    "input_gear | output_shaft": {
+      "frames": 38,
+      "minimum_xy_disk_gap": 0.21499990254107232
+    }
+  },
+  "gear_relations": {
+    "output_gear": {
+      "driver_teeth": 24,
+      "follower_teeth": 12,
+      "module": 0.08,
+      "center_distance": 1.44,
+      "initial_phase": 0.26179938779914946,
+      "ratio": -2.0
+    }
+  },
+  "gear_max_errors": {
+    "output_gear": 8.425360285002625e-07
+  },
+  "sections": {
+    "sectioned_sleeve": {
+      "retained_meshes": 1,
+      "removed_meshes": 0,
+      "solver": "Blender Exact"
+    }
+  },
+  "unapproved_aabb_overlap_candidates": {},
+  "limitations": "Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+}

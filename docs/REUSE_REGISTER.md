@@ -80,3 +80,14 @@ No extra upstream repository downloads or commercial assets. Native tools verifi
 | Production and QA | Existing frame-plan, receipts, FFmpeg typography and QA | Add model-derived telemetry and dual raw/selected receipt validation, no second pipeline. |
 
 No additional repo downloads, new paid service or required solver dependency. See [v0.6 evidence](V06_VALIDATION.md).
+
+## v0.7 — CPU workflow and early precision prototypes
+| Capability | Reused existing candidate | Decision |
+|---|---|---|
+| CPU Cycles acceleration | Native sample threshold/minimum, reduced bounce counts, persistent data, existing OIDN RT LDR | Actual matched HD benchmark; retain existing high-quality fallback. No extra dependency. |
+| Optical/material presets | Blender native camera DOF, motion blur, existing HDRI + area light helper | Selective blur/DOF, sharp detail on second shot after visual comparison, five material rig presets. Steel actual frame tested. |
+| Job queue | Existing schema, atomic reports, per-job raw frame and OIDN selected receipt logic | Sequential orchestration, fail incomplete, resume exact manifest; no duplicate renderer. |
+| STEP | Installed CadQuery 2.7.0 / OCCT native import and tessellation; existing mesh topology/JSON checks and native Blender OBJ importer | Single-solid proof, generated original sleeve only, explicit units, source hash, volume/bound error. Assembly import/contact deferred. |
+| Kinematics | Existing analytical math; standard ideal constrained angular-rate laws and harmonic follower | Pure reference helpers and unit checks, native mechanism templates deferred. |
+
+See [CPU workflow](CPU_RENDERING.md), [STEP proof](STEP_IMPORT.md), and [owner master requirements](MASTER_PRODUCTION_REQUIREMENTS.md).

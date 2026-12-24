@@ -1,0 +1,341 @@
+{
+  "schema_version": 2,
+  "name": "gear_train_cpu1080p_2s",
+  "scene": "assembly",
+  "frames": 48,
+  "fps": 24,
+  "width": 1920,
+  "height": 1080,
+  "samples": 10,
+  "adaptive_threshold": 0.08,
+  "lighting": "studio",
+  "denoise": "oidn",
+  "motion_end": 0.67,
+  "components": [
+    {
+      "id": "driver_shaft",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.7,
+        "length": 2.2
+      },
+      "location": [
+        -0.72,
+        0,
+        1.12
+      ],
+      "motion": {
+        "kind": "revolute",
+        "turns": 0.85
+      }
+    },
+    {
+      "id": "input_gear",
+      "asset": "spur_24",
+      "parameters": {
+        "diameter": 2.08,
+        "count": 24,
+        "length": 0.3
+      },
+      "location": [
+        -0.72,
+        0,
+        1.52
+      ],
+      "motion": {
+        "kind": "follow",
+        "source": "driver_shaft"
+      },
+      "separation": {
+        "offset": [
+          0,
+          0,
+          0.72
+        ],
+        "start": 0.68,
+        "end": 0.83
+      }
+    },
+    {
+      "id": "output_gear",
+      "asset": "spur_12",
+      "parameters": {
+        "diameter": 1.12,
+        "count": 12,
+        "length": 0.3
+      },
+      "location": [
+        0.72,
+        0,
+        1.52
+      ],
+      "motion": {
+        "kind": "gear",
+        "source": "input_gear"
+      },
+      "separation": {
+        "offset": [
+          0,
+          0,
+          1.1
+        ],
+        "start": 0.8,
+        "end": 1.0
+      }
+    },
+    {
+      "id": "output_shaft",
+      "asset": "shaft",
+      "parameters": {
+        "diameter": 0.37,
+        "length": 2.2
+      },
+      "location": [
+        0.72,
+        0,
+        1.12
+      ],
+      "motion": {
+        "kind": "follow",
+        "source": "output_gear"
+      }
+    },
+    {
+      "id": "input_bearing",
+      "asset": "deep_groove_ball",
+      "parameters": {
+        "diameter": 1.28,
+        "length": 0.3
+      },
+      "location": [
+        -0.72,
+        0,
+        1.08
+      ],
+      "motion": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "output_bearing",
+      "asset": "deep_groove_ball",
+      "parameters": {
+        "diameter": 0.7,
+        "length": 0.3
+      },
+      "location": [
+        0.72,
+        0,
+        1.08
+      ],
+      "motion": {
+        "kind": "fixed"
+      }
+    },
+    {
+      "id": "sectioned_sleeve",
+      "asset": "straight_pipe",
+      "parameters": {
+        "diameter": 1.72,
+        "length": 0.72
+      },
+      "location": [
+        -0.72,
+        0,
+        0.94
+      ],
+      "motion": {
+        "kind": "fixed"
+      },
+      "section": {
+        "axis": "Y",
+        "offset": 0,
+        "keep": "positive"
+      }
+    }
+  ],
+  "camera": {
+    "position": [
+      5.2,
+      -8.6,
+      6.2
+    ],
+    "target": [
+      0,
+      0,
+      1.35
+    ],
+    "ortho_scale": 7.0
+  },
+  "allow_overlap": [
+    [
+      "driver_shaft",
+      "input_gear"
+    ],
+    [
+      "driver_shaft",
+      "input_bearing"
+    ],
+    [
+      "driver_shaft",
+      "sectioned_sleeve"
+    ],
+    [
+      "input_bearing",
+      "sectioned_sleeve"
+    ],
+    [
+      "input_gear",
+      "output_gear"
+    ],
+    [
+      "output_shaft",
+      "output_gear"
+    ],
+    [
+      "output_shaft",
+      "output_bearing"
+    ]
+  ],
+  "cinematic": {
+    "arc_degrees": 0,
+    "machined_finish": true,
+    "seed": 17,
+    "animated_seed": false,
+    "indirect_clamp": 4,
+    "motion_blur": 0.12,
+    "render_preset": "cpu_fast",
+    "surface_finish": "precision",
+    "material_rig": "steel",
+    "dof_fstop": 11.0,
+    "sharp_shots": [
+      "mesh_detail"
+    ]
+  },
+  "shots": [
+    {
+      "id": "establish",
+      "start": 1,
+      "end": 16,
+      "purpose": "Establish both shafts and meshing gears",
+      "subject_action": "Both gears rotate; driver 24 teeth, follower 12 teeth",
+      "reference": "Keep driver screen-left and common plinth as scale reference",
+      "move": "orbit",
+      "position": [
+        4.4,
+        -8.8,
+        5.6
+      ],
+      "end_position": [
+        2.474226564032463,
+        -9.522510326055633,
+        5.6
+      ],
+      "target": [
+        0,
+        0,
+        1.3
+      ],
+      "lens_mm": 49,
+      "visible": [
+        "driver_shaft",
+        "input_gear",
+        "output_gear",
+        "output_shaft",
+        "input_bearing",
+        "output_bearing",
+        "sectioned_sleeve"
+      ]
+    },
+    {
+      "id": "mesh_detail",
+      "start": 17,
+      "end": 32,
+      "purpose": "Show the two nominal meshing gear sizes",
+      "subject_action": "Driver and follower rotate in opposite directions",
+      "reference": "Keep driver at screen left",
+      "move": "dolly",
+      "position": [
+        2.0,
+        -7.0,
+        4.5
+      ],
+      "end_position": [
+        1.8,
+        -6.3,
+        4.215
+      ],
+      "target": [
+        0,
+        0,
+        1.65
+      ],
+      "lens_mm": 49,
+      "visible": [
+        "input_gear",
+        "output_gear"
+      ]
+    },
+    {
+      "id": "separation",
+      "start": 33,
+      "end": 48,
+      "purpose": "Lift the gears to expose the shafts, bearings and cutaway",
+      "subject_action": "Motion stops; gears lift in staged explanatory separation",
+      "reference": "Preserve same screen-side layout; shafts remain stationary in position",
+      "move": "hold",
+      "position": [
+        3.2,
+        -7.7,
+        4.7
+      ],
+      "end_position": [
+        3.2,
+        -7.7,
+        4.7
+      ],
+      "target": [
+        0,
+        0,
+        1.5
+      ],
+      "lens_mm": 45,
+      "visible": [
+        "input_gear",
+        "output_gear",
+        "driver_shaft",
+        "output_shaft",
+        "input_bearing",
+        "output_bearing",
+        "sectioned_sleeve"
+      ]
+    }
+  ],
+  "production": {
+    "template_id": "gear_train",
+    "profile": "cpu1080p",
+    "shots": {
+      "establish": {
+        "samples": 6,
+        "adaptive_threshold": 0.1,
+        "title": "Spur gear drive",
+        "detail": "24 teeth drive 12 teeth - nominal 2x speed",
+        "motion_expected": true
+      },
+      "mesh_detail": {
+        "samples": 10,
+        "adaptive_threshold": 0.08,
+        "title": "Gear mesh",
+        "detail": "Opposite rotation - ideal tooth ratio",
+        "motion_expected": true
+      },
+      "separation": {
+        "samples": 8,
+        "adaptive_threshold": 0.09,
+        "title": "Bearing cutaway",
+        "detail": "Orange = section face / gears lifted for clarity",
+        "motion_expected": true
+      }
+    }
+  }
+}

@@ -57,7 +57,11 @@ def validate_assembly(c,check_mesh=True):
     camera=c['camera'];keys(camera,{'position','target','ortho_scale'})
     if not xyz(camera['position']) or not xyz(camera['target']) or math.dist(camera['position'],camera['target'])<.1 or not number(camera['ortho_scale']) or camera['ortho_scale']<=0:raise ValueError('Invalid camera')
     if 'cinematic' in c:
-        q=c['cinematic'];keys(q,{'arc_degrees','machined_finish','seed','animated_seed','indirect_clamp','motion_blur'},{'surface_finish'})
+        q=c['cinematic'];keys(q,{'arc_degrees','machined_finish','seed','animated_seed','indirect_clamp','motion_blur'},{'surface_finish','render_preset','material_rig','dof_fstop','sharp_shots'})
+        if 'render_preset' in q and q['render_preset']!='cpu_fast':raise ValueError('Unsupported optimized render preset')
+        if 'material_rig' in q and q['material_rig'] not in ('steel','aluminium','bronze','rubber','mixed'):raise ValueError('Invalid material light rig')
+        if 'dof_fstop' in q and (not number(q['dof_fstop']) or not (q['dof_fstop']==0 or 4<=q['dof_fstop']<=32)):raise ValueError('Invalid DOF f-stop')
+        if 'sharp_shots' in q and (not isinstance(q['sharp_shots'],list) or not all(id_ok(i) for i in q['sharp_shots']) or len(set(q['sharp_shots']))!=len(q['sharp_shots'])):raise ValueError('Invalid sharp shot ids')
         if 'surface_finish' in q and (q['surface_finish']!='precision' or not q['machined_finish']):raise ValueError('Invalid precision finish')
         if not number(q['arc_degrees']) or abs(q['arc_degrees'])>90:raise ValueError('Invalid camera arc')
         if any(type(q[k]) is not bool for k in ('machined_finish','animated_seed')):raise ValueError('Expected cinematic boolean')
@@ -96,11 +100,14 @@ def validate_assembly(c,check_mesh=True):
         if 'effect' in n:
             from .engineering_effects import validate_effect
             validate_effect(n,c)
+    if any('effect' in n for n in nodes) and c.get('cinematic',{}).get('motion_blur',0)>0:
+        raise ValueError('Quantitative effects require zero shutter blur')
     if sum('effect' in n for n in nodes)>1:raise ValueError('One engineering effect per production job')
     if 'shots' in c:
         from .shots import validate_shots
         if 'cinematic' not in c or c['cinematic']['arc_degrees']!=0:raise ValueError('Shots require cinematic with zero legacy arc')
         validate_shots(c['shots'],c['frames'],ids)
+    if not set(c.get('cinematic',{}).get('sharp_shots',[]))<=set(s['id'] for s in c.get('shots',[])):raise ValueError('Unknown sharp shot')
     if 'production' in c:
         from .production import validate_production
         validate_production(c)

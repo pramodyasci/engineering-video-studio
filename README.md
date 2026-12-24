@@ -1,4 +1,4 @@
-# Engineering Video Studio — v0.6.0
+# Engineering Video Studio — v0.7.0
 A code-first engineering animation laboratory. Builds original 3D mechanism scenes, animates them deterministically, renders native Blender Cycles frames, optionally denoises on CPU and validates MP4 outputs. No paid software required.
 
 ## Quick start
@@ -77,6 +77,9 @@ Two additional native scientific templates: Venturi continuity with speed-colore
     python -m engineering_studio plan outputs/flow.json
 
 See [engineering effects and practical workflow](docs/ENGINEERING_EFFECTS.md) and [v0.6 evidence](docs/V06_VALIDATION.md). The HDR-guided option is experimental; current profile defaults remain unchanged.
+
+## CPU-first production, CAD and motion foundations (v0.7)
+New CPU-focused native 1080p 24 FPS Cycles profile (6/10/8 samples, external OIDN LDR, selective cinematic blur/DOF), five HDRI/three-light material presets, sequential resumable queue with selected-frame receipts, single-solid CadQuery STEP prototype and ideal planetary/cam/belt/chain/differential math. See [CPU render workflow](docs/CPU_RENDERING.md), [STEP import proof](docs/STEP_IMPORT.md), [owner's 13 production requirements](docs/MASTER_PRODUCTION_REQUIREMENTS.md), and [validation](docs/V07_VALIDATION.md). Native 4.3.2 tested, not yet other Blender releases. Full CAD assembly validation, detailed contact, full-length HD, tracked labels/audio and thumbnail production remain milestone gates.
 
 ## Architecture
 | Module | Function |

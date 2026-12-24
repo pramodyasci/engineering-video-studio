@@ -11,6 +11,7 @@ PROFILES={
     # width, height, FPS, seconds, per-shot samples, threshold, denoise
     "smoke":(480,270,6,2,(6,8,10),(.08,.07,.06),"off"),
     "preview":(480,270,12,4,(16,24,24),(.045,.035,.035),"nlmeans"),
+    "cpu1080p":(1920,1080,24,3,(6,10,8),(.10,.08,.09),"oidn"),
     "1080p":(1920,1080,24,4,(128,192,160),(.018,.012,.015),"oidn"),
     "4k":(3840,2160,24,4,(192,256,224),(.015,.009,.012),"oidn"),
 }
@@ -108,7 +109,7 @@ def _heat():
     c=_base("heat_diffusion",[node],shots,[]);c["cinematic"]["surface_finish"]="precision"
     return c,[("Axial heat diffusion","False color - blue cold / orange hot"),("Heat equation","Fixed ends - insulated sides"),("Cooling profile","Exact single mode - no FEA")]
 
-def make_template(name,profile="preview",seconds=None,geometry="native",denoise=None):
+def make_template(name,profile="preview",seconds=None,geometry="native",denoise=None,material_rig=None):
     if name not in TEMPLATES or profile not in PROFILES:raise ValueError("Unknown template/profile")
     if geometry not in ("native","sculta") or geometry=="sculta" and name!="gear_train":raise ValueError("Sculta supported only in gear_train")
     cfg,labels={"gear_train":_gear,"screw_travel":_screw,"rotor_stator":_rotor,"venturi_flow":_flow,"heat_diffusion":_heat}[name]()
@@ -118,6 +119,15 @@ def make_template(name,profile="preview",seconds=None,geometry="native",denoise=
     cfg.update(name=f"{name}_{profile}_{dur}s",frames=fps*dur,fps=fps,width=w,height=h,samples=max(samples),
                adaptive_threshold=min(thresholds),denoise=denoise or default_denoise)
     if denoise=="hdr_oidn":cfg["cinematic"]["surface_finish"]="precision"
+    if profile=="cpu1080p":
+        cfg["cinematic"].update(render_preset="cpu_fast",surface_finish="precision",
+                                material_rig="steel",dof_fstop=11.,motion_blur=.12,
+                                sharp_shots=[cfg["shots"][1]["id"]])
+        # No subframe wrapping or blurred quantitative field data.
+        if any("effect" in n for n in cfg["components"]):
+            cfg["cinematic"]["motion_blur"]=0.
+            cfg["cinematic"]["dof_fstop"]=0.
+    if material_rig is not None:cfg["cinematic"]["material_rig"]=material_rig
     for n in cfg["components"]:
         if geometry=="native":n.pop("geometry_backend",None)
     settings={}

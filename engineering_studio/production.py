@@ -21,7 +21,7 @@ def validate_production(cfg):
         raise ValueError("Invalid production settings")
     if not isinstance(p["template_id"], str) or not re.fullmatch(r"[a-z0-9_]{1,50}", p["template_id"]):
         raise ValueError("Invalid production template id")
-    if p["profile"] not in ("smoke","preview","1080p","4k","custom"):
+    if p["profile"] not in ("smoke","preview","cpu1080p","1080p","4k","custom"):
         raise ValueError("Invalid production profile")
     if not cfg.get("shots") or cfg["width"] < 384 or cfg["height"] < 216 or cfg["width"]*9 != cfg["height"]*16:
         raise ValueError("Production templates require explicit shots and at least 384x216 16:9")
@@ -51,12 +51,19 @@ def validate_production(cfg):
         raise ValueError("Base sample count must equal highest per-shot sample ceiling")
     return p
 
+def sample_floor(cfg,samples):
+    return min(2 if cfg.get("cinematic",{}).get("render_preset")=="cpu_fast" else 16,samples)
+
 def render_plan(cfg):
     plan=[]
     for shot in cfg["shots"]:
         s=cfg["production"]["shots"][shot["id"]]
+        cinema=cfg.get("cinematic",{})
+        sharp=shot["id"] in cinema.get("sharp_shots",[])
         plan.append({"id":shot["id"],"start":shot["start"],"end":shot["end"],
-                     "samples":s["samples"],"adaptive_threshold":s["adaptive_threshold"]})
+                     "samples":s["samples"],"adaptive_threshold":s["adaptive_threshold"],"adaptive_min_samples":sample_floor(cfg,s["samples"]),
+                     "motion_blur":0 if sharp else cinema.get("motion_blur",0),
+                     "dof_fstop":0 if sharp else cinema.get("dof_fstop",0)})
     return plan
 
 def estimate_budget(cfg):
@@ -92,6 +99,9 @@ def frame_receipt_valid(folder,cfg,frame,plan,fp):
                 and math.isclose(receipt["actual_adaptive_threshold"],row["adaptive_threshold"],rel_tol=1e-6)
                 and type(receipt["seconds"]) in (int,float) and math.isfinite(receipt["seconds"]) and receipt["seconds"]>=0
                 and png_valid(image,cfg["width"],cfg["height"]) and receipt["sha256"]==sha_file(image))
+        if cfg.get("cinematic",{}).get("render_preset")=="cpu_fast":
+            valid=valid and receipt.get("actual_adaptive_min_samples")==row["adaptive_min_samples"]
+            valid=valid and math.isclose(receipt.get("motion_blur",-1),row["motion_blur"],abs_tol=1e-6) and math.isclose(receipt.get("dof_fstop",-1),row["dof_fstop"],abs_tol=1e-6)
         if cfg.get("denoise")=="hdr_oidn":
             selected=Path(folder).parent/"denoised_frames"/image.name
             guide=receipt["hdr_guide"]
@@ -146,3 +156,16 @@ def overlay_filter(cfg):
                 if not SAFE_LABEL.fullmatch(text):raise ValueError("Unsafe generated metrics")
                 filter_parts.append(f"drawtext=font='{font}':text='{text}':expansion=none:fontcolor={color}:fontsize={max(8,round(h*sz))}:x=w-text_w-{round(.035*w)}:y={round(h*y)}:enable='{enable}'")
     return ",".join(filter_parts)
+
+def ldr_receipt_valid(raw,selected,cfg,fp):
+    """Reuse only a decoded-size/CRC/hash-valid selected frame for the same raw input and job."""
+    from .qa import png_valid
+    raw,selected=Path(raw),Path(selected)
+    try:
+        r=json.loads(selected.with_suffix(".json").read_text())
+        return (r["fingerprint"]==fp and r["raw_sha256"]==sha_file(raw)
+                and r["filter"]=="OIDN RT LDR sRGB"
+                and png_valid(selected,cfg["width"],cfg["height"])
+                and r["selected_sha256"]==sha_file(selected)
+                and type(r["seconds"]) in (int,float) and math.isfinite(r["seconds"]) and r["seconds"]>=0)
+    except (OSError,ValueError,KeyError,TypeError):return False

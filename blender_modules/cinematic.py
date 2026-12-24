@@ -9,6 +9,24 @@ def aim(obj,target):
 def softbox(name,loc,target,power,width,height,color=(1,1,1)):
     data=bpy.data.lights.new(name,'AREA');data.energy=power;data.shape='RECTANGLE';data.size=width;data.size_y=height;data.color=color
     obj=bpy.data.objects.new(name,data);bpy.context.scene.collection.objects.link(obj);obj.location=loc;aim(obj,target);return obj
+MATERIAL_RIGS={
+    # HDRI strength/rotation, key/fill/rim power, broad softbox dimensions and neutral/warm tone.
+    "steel":(.26,.32,(1100,520,1500),(4,3),(2,4),(3,2),(1,.96,.91)),
+    "aluminium":(.35,.6,(900,620,1100),(5,4),(4,4),(4,3),(1,.98,.96)),
+    "bronze":(.28,.25,(1050,480,1450),(4,3),(3,4),(3,2),(1,.91,.80)),
+    "rubber":(.40,.1,(1400,800,1600),(5,4),(4,4),(3,3),(1,.98,.96)),
+    "mixed":(.30,.25,(1250,650,1800),(4,3),(2,4),(3,2),(1,.96,.90)),
+}
+def material_lights(path,rig,target):
+    strength,rotation,powers,key,fill,rim,tone=MATERIAL_RIGS[rig]
+    world_hdri(path,strength,rotation)
+    for o in list(bpy.context.scene.objects):
+        if o.type=='LIGHT':bpy.data.objects.remove(o,do_unlink=True)
+    for name,offset,power,size,color in zip(("Material key","Material fill","Material rim"),
+        ((-3.5,-4.5,5.5),(4,-2.5,3),(2,4,4.5)),powers,(key,fill,rim),(tone,(.85,.93,1.),(1.,1.,1.))):
+        softbox(name,Vector(target)+Vector(offset),target,power,*size,color)
+    return {"name":rig,"hdri_strength":strength,"hdri_rotation":rotation,"lights":3,"powers_w":powers}
+
 def studio_lights(style='studio',target=(0,0,1)):
     s=bpy.context.scene
     for o in list(s.objects):
@@ -58,14 +76,28 @@ def assembly_cinematic(scene,camera,cfg):
     scene.cycles.seed=q['seed'];scene.cycles.use_animated_seed=q['animated_seed']
     scene.cycles.sample_clamp_indirect=q['indirect_clamp']
     scene.cycles.caustics_reflective=False;scene.cycles.caustics_refractive=False
-    scene.cycles.adaptive_min_samples=min(16,cfg['samples'])
+    from engineering_studio.production import sample_floor
+    scene.cycles.adaptive_min_samples=sample_floor(cfg,cfg['samples'])
+    fast=q.get('render_preset')=='cpu_fast'
+    if fast:
+        scene.render.use_persistent_data=True
+        scene.cycles.max_bounces=4;scene.cycles.diffuse_bounces=1
+        scene.cycles.glossy_bounces=2;scene.cycles.transmission_bounces=2
+    fstop=q.get('dof_fstop',0)
+    if fstop:
+        camera.data.dof.use_dof=True;camera.data.dof.aperture_fstop=fstop
+        camera.data.dof.focus_distance=(camera.location-target).length
     scene.render.use_motion_blur=q['motion_blur']>0
     scene.render.motion_blur_shutter=q['motion_blur']
     return {'arc_degrees':q['arc_degrees'],'seed':q['seed'],'animated_seed':q['animated_seed'],
-            'indirect_clamp':q['indirect_clamp'],'caustics':False,'motion_blur':q['motion_blur']}
+            'indirect_clamp':q['indirect_clamp'],'caustics':False,'motion_blur':q['motion_blur'],
+            'render_preset':q.get('render_preset','standard'),'persistent_data':scene.render.use_persistent_data,
+            'max_bounces':scene.cycles.max_bounces,'diffuse_bounces':scene.cycles.diffuse_bounces,
+            'glossy_bounces':scene.cycles.glossy_bounces,'transmission_bounces':scene.cycles.transmission_bounces,
+            'dof_fstop':fstop,'view_transform':scene.view_settings.view_transform,'blender_version':bpy.app.version_string}
 
 
-def native_shot_cameras(scene,shots):
+def native_shot_cameras(scene,shots,fstop=0,sharp_shots=()):
     """Create Blender cameras per planned shot, bound with native timeline markers."""
     cameras={}
     for shot in shots:
@@ -85,6 +117,11 @@ def native_shot_cameras(scene,shots):
                 cam.keyframe_insert(data_path="location",frame=frame);cam.keyframe_insert(data_path="rotation_euler",frame=frame)
             for fc in cam.animation_data.action.fcurves:
                 for k in fc.keyframe_points:k.interpolation="LINEAR"
+        if fstop and shot["id"] not in sharp_shots:
+            cd.dof.use_dof=True;cd.dof.aperture_fstop=fstop
+            # Focus follows the fixed subject point, including dolly and orbit.
+            focus=bpy.data.objects.new("Focus | "+shot["id"],None);scene.collection.objects.link(focus);focus.location=target
+            cd.dof.focus_object=focus
         marker=scene.timeline_markers.new(shot["id"],frame=start);marker.camera=cam;cameras[shot["id"]]=cam
     scene.camera=cameras[shots[0]["id"]]
     return cameras

@@ -1,0 +1,230 @@
+{
+  "status": "pass",
+  "video": {
+    "codec_name": "h264",
+    "width": 480,
+    "height": 270,
+    "r_frame_rate": "6/1",
+    "duration": "2.000000",
+    "nb_read_frames": "12"
+  },
+  "native_frames": 12,
+  "selected_frames": "denoised_frames",
+  "denoise_method": "external_oidn",
+  "elapsed_seconds_this_run": 0.69,
+  "sha256": "d46619cc292df645623c2017fcd6d25410b1e560351fef8f4d33f52385338fc4",
+  "scene_checks": {
+    "status": "passed_native_motion_and_framing",
+    "evaluated_transforms": 84,
+    "max_channel_error": 8.425360285002625e-07,
+    "minimum_camera_margin": 0.11505143344402313,
+    "cinematic": {
+      "arc_degrees": 0,
+      "seed": 17,
+      "animated_seed": false,
+      "indirect_clamp": 4,
+      "caustics": false,
+      "motion_blur": 0,
+      "render_preset": "standard",
+      "persistent_data": false,
+      "max_bounces": 8,
+      "diffuse_bounces": 3,
+      "glossy_bounces": 4,
+      "transmission_bounces": 4,
+      "dof_fstop": 0,
+      "view_transform": "AgX",
+      "blender_version": "4.3.2",
+      "finished_materials": [
+        "EVS steel"
+      ],
+      "surface_finish": "classic",
+      "lighting": {
+        "name": "studio",
+        "hdri_strength": 0.3
+      }
+    },
+    "shot_margins": {
+      "establish": 0.1955341249704361,
+      "mesh_detail": 0.11505143344402313,
+      "separation": 0.12421821057796478
+    },
+    "annotation_header_gap": 0.02760975122451781,
+    "geometry_backend_checks": {},
+    "engineering_effects": {},
+    "proven_disjoint_aabb_candidates": {
+      "input_gear | output_shaft": {
+        "frames": 9,
+        "minimum_xy_disk_gap": 0.21499988899113162
+      }
+    },
+    "gear_relations": {
+      "output_gear": {
+        "driver_teeth": 24,
+        "follower_teeth": 12,
+        "module": 0.08,
+        "center_distance": 1.44,
+        "initial_phase": 0.26179938779914946,
+        "ratio": -2.0
+      }
+    },
+    "gear_max_errors": {
+      "output_gear": 8.425360285002625e-07
+    },
+    "sections": {
+      "sectioned_sleeve": {
+        "retained_meshes": 1,
+        "removed_meshes": 0,
+        "solver": "Blender Exact"
+      }
+    },
+    "unapproved_aabb_overlap_candidates": {},
+    "limitations": "Positive XY disk gaps prove separation only at evaluated frames for the shown meshes; other AABB candidates are not mesh collision checks. Allowed overlap pairs require engineering review. Nominal gear pitch and section topology checks do not certify actual tooth contact or CAD tolerances."
+  },
+  "limitations": [
+    "Not certified CAD, CFD or collision simulation.",
+    "File verification is not visual quality certification."
+  ],
+  "production": {
+    "status": "review_required",
+    "black_frames": [],
+    "review_flags": [],
+    "shots": [
+      {
+        "shot": "establish",
+        "frames": [
+          1,
+          4
+        ],
+        "mean_luma": 101.537,
+        "mean_adjacent_luma_difference": 2.678,
+        "near_static_runs": []
+      },
+      {
+        "shot": "mesh_detail",
+        "frames": [
+          5,
+          8
+        ],
+        "mean_luma": 100.457,
+        "mean_adjacent_luma_difference": 3.237,
+        "near_static_runs": []
+      },
+      {
+        "shot": "separation",
+        "frames": [
+          9,
+          12
+        ],
+        "mean_luma": 98.195,
+        "mean_adjacent_luma_difference": 4.801,
+        "near_static_runs": []
+      }
+    ],
+    "limits": "Downscaled luma heuristics: >=98% dark pixels is a hard failure; near-static frames and large mean luma changes are review flags, not proof of freeze/flicker. Motion/noise/cuts affect these metrics.",
+    "manual_review": {
+      "engineering geometry and motion": "pending",
+      "readable required subjects and labels": "pending",
+      "material realism and highlights": "pending",
+      "temporal shimmer and continuity": "pending",
+      "cut timing and composition": "pending",
+      "physics assumptions and source attribution": "pending"
+    },
+    "budget": {
+      "basis": {
+        "seconds_per_frame": 49.3,
+        "width": 1920,
+        "height": 1080,
+        "samples": 32,
+        "threads": 8,
+        "source": "docs/evidence/v0.4/hd_excerpt.json"
+      },
+      "shots": [
+        {
+          "id": "establish",
+          "start": 1,
+          "end": 4,
+          "samples": 6,
+          "adaptive_threshold": 0.08,
+          "adaptive_min_samples": 6,
+          "motion_blur": 0,
+          "dof_fstop": 0,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        },
+        {
+          "id": "mesh_detail",
+          "start": 5,
+          "end": 8,
+          "samples": 8,
+          "adaptive_threshold": 0.07,
+          "adaptive_min_samples": 8,
+          "motion_blur": 0,
+          "dof_fstop": 0,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        },
+        {
+          "id": "separation",
+          "start": 9,
+          "end": 12,
+          "samples": 10,
+          "adaptive_threshold": 0.06,
+          "adaptive_min_samples": 10,
+          "motion_blur": 0,
+          "dof_fstop": 0,
+          "frames": 4,
+          "estimated_seconds": 6.0
+        }
+      ],
+      "estimated_render_seconds": 18.0,
+      "limitations": "Illustrative scaling of prior 3-frame CPU measurement, not a deadline; scene, CPU, adaptive sampling and I/O change cost. Excludes scene build, denoise and encode."
+    },
+    "measured_shots": [
+      {
+        "id": "establish",
+        "start": 1,
+        "end": 4,
+        "samples": 6,
+        "adaptive_threshold": 0.08,
+        "adaptive_min_samples": 6,
+        "motion_blur": 0,
+        "dof_fstop": 0,
+        "native_frames": 4,
+        "render_seconds": 8.794,
+        "mean_seconds": 2.199
+      },
+      {
+        "id": "mesh_detail",
+        "start": 5,
+        "end": 8,
+        "samples": 8,
+        "adaptive_threshold": 0.07,
+        "adaptive_min_samples": 8,
+        "motion_blur": 0,
+        "dof_fstop": 0,
+        "native_frames": 4,
+        "render_seconds": 9.932,
+        "mean_seconds": 2.483
+      },
+      {
+        "id": "separation",
+        "start": 9,
+        "end": 12,
+        "samples": 10,
+        "adaptive_threshold": 0.06,
+        "adaptive_min_samples": 10,
+        "motion_blur": 0,
+        "dof_fstop": 0,
+        "native_frames": 4,
+        "render_seconds": 10.062,
+        "mean_seconds": 2.515
+      }
+    ],
+    "fingerprint": "34cdf62f4113741347017dd78d4f763ffba6d2417b700c83d21d42d97592fdb1",
+    "cached_frames": 12,
+    "approval": "pending",
+    "cached_ldr_frames": 12,
+    "video_sha256": "d46619cc292df645623c2017fcd6d25410b1e560351fef8f4d33f52385338fc4",
+    "video_file_verified": true
+  }
+}

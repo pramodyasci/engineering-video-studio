@@ -30,3 +30,8 @@ Applies to this repository and all future changes unless the project owner expli
 ## Scientific effects and visual fidelity (v0.6)
 - Use [the documented analytic effects contract](docs/ENGINEERING_EFFECTS.md) for engineering quantities and scientific color. Distinguish field data from appearance, model time from screen time, and continuity/closed-form models from CFD/FEA. Keep labels derived from values; test units, conservation, boundaries and native frame evaluation.
 - Compare denoising modes on matched scenes against a higher-sample proxy. HDR guides are optional, not a universal quality upgrade. Preserve raw bytes and selected-frame receipts, examine motion/occlusion and record clipping, sample counts and limits before claiming improvements.
+
+## Owner master production requirements (v0.7 onward)
+- Follow [13 mandatory requirements and release gates](docs/MASTER_PRODUCTION_REQUIREMENTS.md). Benchmark actual native CPU frames and include filtering time; preserve high-quality alternatives and technical readability. Do not imply that a cloud benchmark predicts the owner's i5.
+- Exact CAD data remains BRep; render meshes are approximations. Validate units, orientation, contact and tolerances independently; do not certify nominal geometry or stress overlays.
+- Keep job queue and frame receipts deterministic. Use real version-specific Blender test evidence for compatibility, and obtain owner publication approval per milestone.

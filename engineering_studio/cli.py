@@ -114,7 +114,7 @@ def run_job(args):
             run_cmd(cmd,log,timeout=timeout)
             print(f'Rendered through batch ending at frame {batch[-1]}',flush=True)
     if (production_missing(frames,cfg,plan,fp) if production else check_sequence(frames,cfg)):raise RuntimeError('Raw sequence validation failed')
-    use=frames
+    use=frames;ldr_cached=None
     if cfg['denoise']=='nlmeans':
         if args.oidn:raise ValueError('Choose either nlmeans or OIDN, not both')
         from .postprocess import nlmeans_sequence
@@ -126,10 +126,13 @@ def run_job(args):
         if cfg['denoise']=='native':raise ValueError('Do not apply standalone LDR denoising after native denoising')
         if cfg['denoise']=='off':raise ValueError('Project has denoise disabled')
         require(args.oidn)
-        from .denoise_frames import denoise
+        from .denoise_frames import denoise,denoise_cached
         use=out/'denoised_frames';use.mkdir(exist_ok=True)
+        ldr_cached=0
         for i in range(1,cfg['frames']+1):
-            name=f'frame_{i:06d}.png';denoise(frames/name,use/name,args.oidn,threads=args.threads)
+            name=f'frame_{i:06d}.png'
+            if production:ldr_cached+=int(denoise_cached(frames/name,use/name,args.oidn,args.threads,cfg,fp))
+            else:denoise(frames/name,use/name,args.oidn,threads=args.threads)
         if check_sequence(use,cfg):raise RuntimeError('Denoised sequence invalid')
     quality=None
     if production:
@@ -137,6 +140,7 @@ def run_job(args):
         quality=inspect_sequence(use,cfg,args.ffmpeg)
         quality.update(budget=budget,measured_shots=measured_shot_times(frames,plan),fingerprint=fp,
                        cached_frames=cfg['frames']-len(missing),approval='pending')
+        if ldr_cached is not None:quality['cached_ldr_frames']=ldr_cached
         atomic_json(out/'production_report.json',quality)
         if quality['status']=='fail':raise RuntimeError('Production image gate failed: black frames '+str(quality['black_frames']))
     dest=out/'video.mp4';tmp=out/'video.tmp.mp4'
@@ -154,11 +158,15 @@ def main(argv=None):
     parser=argparse.ArgumentParser(prog='engineering-studio')
     sub=parser.add_subparsers(dest='command',required=True)
     p=sub.add_parser('run');p.add_argument('project');p.add_argument('--output',required=True);p.add_argument('--blender',default='blender');p.add_argument('--ffmpeg',default='ffmpeg');p.add_argument('--ffprobe',default='ffprobe');p.add_argument('--threads',type=int,default=4);p.add_argument('--chunk',type=int,default=24);p.add_argument('--oidn',default=None);p.add_argument('--sculta-runtime',default=None);p.add_argument('--max-estimated-seconds',type=float,default=None);p.add_argument('--render-timeout-seconds',type=float,default=None)
+    p=sub.add_parser('queue');p.add_argument('manifest');p.add_argument('--output',required=True);p.add_argument('--blender',default='blender');p.add_argument('--ffmpeg',default='ffmpeg');p.add_argument('--ffprobe',default='ffprobe');p.add_argument('--threads',type=int,default=4);p.add_argument('--chunk',type=int,default=24);p.add_argument('--oidn',default=None);p.add_argument('--sculta-runtime',default=None);p.add_argument('--max-estimated-seconds',type=float,default=None);p.add_argument('--render-timeout-seconds',type=float,default=None)
     p=sub.add_parser('validate');p.add_argument('project')
     p=sub.add_parser('templates');ts=p.add_subparsers(dest='template_command',required=True)
     ts.add_parser('list')
-    q=ts.add_parser('create');q.add_argument('template');q.add_argument('--profile',choices=['smoke','preview','1080p','4k'],default='preview');q.add_argument('--seconds',type=int);q.add_argument('--geometry',choices=['native','sculta'],default='native');q.add_argument('--denoise',choices=['off','nlmeans','oidn','hdr_oidn','native']);q.add_argument('--output',required=True)
+    q=ts.add_parser('create');q.add_argument('template');q.add_argument('--profile',choices=['smoke','preview','cpu1080p','1080p','4k'],default='preview');q.add_argument('--seconds',type=int);q.add_argument('--geometry',choices=['native','sculta'],default='native');q.add_argument('--denoise',choices=['off','nlmeans','oidn','hdr_oidn','native']);q.add_argument('--material-rig',choices=['steel','aluminium','bronze','rubber','mixed']);q.add_argument('--output',required=True)
     q=sub.add_parser('plan');q.add_argument('project')
+    p=sub.add_parser('cad');cad=p.add_subparsers(dest='cad_command',required=True)
+    q=cad.add_parser('inspect');q.add_argument('step')
+    q=cad.add_parser('mesh');q.add_argument('step');q.add_argument('--output',required=True);q.add_argument('--mm-per-scene-unit',required=True,type=float);q.add_argument('--tolerance-mm',type=float,default=.03)
     p=sub.add_parser('assets');a=p.add_subparsers(dest='asset_command',required=True)
     a.add_parser('list')
     for cmd in ('inspect','export'):
@@ -171,7 +179,7 @@ def main(argv=None):
             from .templates import make_template,TEMPLATES,PROFILES
             if args.template_command=='list':print(json.dumps({'templates':TEMPLATES,'profiles':list(PROFILES)},indent=2))
             else:
-                cfg=make_template(args.template,args.profile,args.seconds,args.geometry,args.denoise)
+                cfg=make_template(args.template,args.profile,args.seconds,args.geometry,args.denoise,args.material_rig)
                 dest=pathlib.Path(args.output)
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 with dest.open('x',encoding='utf-8') as f:json.dump(cfg,f,indent=2);f.write('\n')
@@ -181,6 +189,10 @@ def main(argv=None):
             cfg=load(args.project)
             if 'production' not in cfg:raise ValueError('Expected production template')
             print(json.dumps(estimate_budget(cfg),indent=2))
+        elif args.command=='cad':
+            from .cad_step import inspect_step,export_step_mesh
+            result=inspect_step(args.step) if args.cad_command=='inspect' else export_step_mesh(args.step,args.output,args.mm_per_scene_unit,args.tolerance_mm)
+            print(json.dumps(result,indent=2))
         elif args.command=='assets':
             from .asset_catalog import CATALOG
             from .asset_cli import inspect_asset,export_obj
@@ -194,6 +206,9 @@ def main(argv=None):
             import math
             if args.threads<=0 or args.chunk<=0:raise ValueError('Positive threads / chunk required')
             if any(v is not None and (not math.isfinite(v) or v<=0) for v in (args.max_estimated_seconds,args.render_timeout_seconds)):raise ValueError('Positive finite budget required')
-            run_job(args)
+            if args.command=='queue':
+                from .render_queue import run_queue
+                print(json.dumps(run_queue(args),indent=2))
+            else:run_job(args)
     except (ValueError,RuntimeError,OSError,subprocess.CalledProcessError,subprocess.TimeoutExpired) as e:
         parser.exit(1,f'Error: {e}\n')

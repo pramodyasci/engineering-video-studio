@@ -1,0 +1,74 @@
+[
+  {
+    "raw": {
+      "frame": 6,
+      "seconds": 10.724,
+      "fingerprint": "v07_final_excerpt",
+      "shot": "establish",
+      "samples": 6,
+      "adaptive_threshold": 0.1,
+      "actual_adaptive_threshold": 0.10000000149011612,
+      "actual_adaptive_min_samples": 2,
+      "motion_blur": 0.11999999731779099,
+      "dof_fstop": 11.0,
+      "sha256": "88d5ce7ecb15116dba3a98f9d48af3c889a44f27ddd662efd19f5f5e8457f6d1"
+    },
+    "selected": {
+      "fingerprint": "v07_final_excerpt",
+      "raw_sha256": "88d5ce7ecb15116dba3a98f9d48af3c889a44f27ddd662efd19f5f5e8457f6d1",
+      "selected_sha256": "94c377073289fd8e67c3ad5f49e06b8d172810c8dbc0d7ace3c21843792f5a3c",
+      "seconds": 2.008,
+      "filter": "OIDN RT LDR sRGB"
+    },
+    "total_seconds": 12.732,
+    "receipt_verified_and_ldr_cache_reused": true
+  },
+  {
+    "raw": {
+      "frame": 17,
+      "seconds": 13.756,
+      "fingerprint": "v07_final_excerpt",
+      "shot": "mesh_detail",
+      "samples": 10,
+      "adaptive_threshold": 0.08,
+      "actual_adaptive_threshold": 0.07999999821186066,
+      "actual_adaptive_min_samples": 2,
+      "motion_blur": 0,
+      "dof_fstop": 0,
+      "sha256": "e6af3b5059934a06fa09ef96cef0ae367b9c1e1b29abae4ebfb3e95bb1753583"
+    },
+    "selected": {
+      "fingerprint": "v07_final_excerpt",
+      "raw_sha256": "e6af3b5059934a06fa09ef96cef0ae367b9c1e1b29abae4ebfb3e95bb1753583",
+      "selected_sha256": "0c416c53ace553a6e93c2078bf4bb5bdd357277ed8aa7a3d905c1bfef2b5480c",
+      "seconds": 1.727,
+      "filter": "OIDN RT LDR sRGB"
+    },
+    "total_seconds": 15.483,
+    "receipt_verified_and_ldr_cache_reused": true
+  },
+  {
+    "raw": {
+      "frame": 18,
+      "seconds": 13.971,
+      "fingerprint": "v07_final_excerpt",
+      "shot": "mesh_detail",
+      "samples": 10,
+      "adaptive_threshold": 0.08,
+      "actual_adaptive_threshold": 0.07999999821186066,
+      "actual_adaptive_min_samples": 2,
+      "motion_blur": 0,
+      "dof_fstop": 0,
+      "sha256": "a9c29de9ef6a0fe074f811e2188336ec9a5c4aa5de55fa2e2505fcaf5938f7ff"
+    },
+    "selected": {
+      "fingerprint": "v07_final_excerpt",
+      "raw_sha256": "a9c29de9ef6a0fe074f811e2188336ec9a5c4aa5de55fa2e2505fcaf5938f7ff",
+      "selected_sha256": "baab5e48d03ed91fbcbee56736af09f4685649d897144b8b6e690ec07a76adaa",
+      "seconds": 1.875,
+      "filter": "OIDN RT LDR sRGB"
+    },
+    "total_seconds": 15.846,
+    "receipt_verified_and_ldr_cache_reused": true
+  }
+]
