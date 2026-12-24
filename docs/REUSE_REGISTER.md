@@ -25,3 +25,11 @@ No Phase 1–5 archives were downloaded again for v0.3. Only application glue, s
 
 Validation: 18 unit tests passed, including native build123d revolute and linear joints. The twelve-frame Blender gearbox video decoded successfully; 84 component-frame channels checked (maximum error 8.43e-7). Static Exact Boolean retained a manifold sleeve mesh. One conservative bounding-box candidate remains for the input gear and output shaft. The noisy four-sample smoke is not production quality.
 The 72-frame scene checked 504 component-frame channels; a separate joint smoke checked 48 channels without dependency-cycle warnings. A native denoising trial failed (Blender build lacks OIDN), so the example uses higher samples and optional external denoising rather than a new custom denoiser.
+
+## v0.4 optional upstream candidates (2026-12-24)
+| Capability | Existing candidate | Decision / verification |
+|---|---|---|
+| Fast parametric geometry / mesh diagnostics | Sculta (formerly Forma), https://github.com/wrong-nebula/sculta (GPL-3.0) | Accepted for evaluation as an isolated optional executable; preserve existing 50 assets, CAD adapters and Blender path. Upstream documents CLI/MCP and GLB export. Not installed or tested; no speed claim. |
+| Cinematography planning | AustinZ21 cinematic-skills, https://github.com/AustinZ21/cinematic-skills (MIT) | Accepted for evaluation; adapt shot-director guidance into project-specific shot specifications that call existing native Blender animation. Correct and validate skill metadata on a local copy after obtaining it. Not installed or tested. |
+| 2.5D depth and finishing | cinematic-skills still-to-film (MIT; separate dependency/model terms) | Optional use for establishing/background shots only; do not substitute estimated depth for dimensionally accurate CAD, full 3D components or physical motion. CPU deep-model cost and dependency licenses must be measured/reviewed. |
+Source(s) inspected: upstream README, skill documentation and cinematic-skills NOTICE. No existing copy found in workspace. HTTPS git access failed certificate validation. See [evaluation gates](OPTIONAL_INTEGRATIONS.md); do not add mandatory dependencies or vendor upstream code before those pass.

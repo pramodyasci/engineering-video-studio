@@ -8,3 +8,8 @@ The earlier phase resource packs are distributed separately. Do not commit entir
 - Phase 5: BlenderProc (https://github.com/DLR-RM/BlenderProc), OpenColorIO (https://github.com/AcademySoftwareFoundation/OpenColorIO), ACES configs (https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES), OIDN (https://github.com/RenderKit/oidn).
 
 Bundled asset: Blocky Photo Studio 2K HDRI, CC0, https://polyhaven.com/a/blocky_photo_studio . File SHA-256 recorded in assets/hdri/manifest.json.
+
+## Optional v0.4 candidates (registered, not installed)
+- Sculta, formerly Forma: https://github.com/wrong-nebula/sculta (GPL-3.0; optional process).
+- Cinematic Skills: https://github.com/AustinZ21/cinematic-skills (MIT; shot-director and still-to-film; check NOTICE and dependency/model licensing).
+- Review and test plan: [OPTIONAL_INTEGRATIONS.md](OPTIONAL_INTEGRATIONS.md).
